@@ -331,6 +331,44 @@ header{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var
 @media(max-width:520px){.hs{grid-template-columns:118px 1fr;gap:12px}.hs img{max-height:none}}
 .mc svg{aspect-ratio:18/11}.mc .v{fill:#7C5CFF;opacity:.45}.mc .ptA{fill:none;stroke:#14B8A6;stroke-width:2.2}.mc .ptB{fill:none;stroke:#F59E0B;stroke-width:2.2}
 .mc{position:relative}.mc .xp{position:absolute;top:4px;right:4px;margin:0;font:700 9.5px 'Inter',sans-serif;font-style:normal;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:#DC2626;border-radius:5px;padding:1px 5px;margin-left:5px;vertical-align:2px}
+
+/* Home menu (v3.4) */
+
+.home .hm-hd{display:flex;align-items:center;gap:14px}
+.card .home .mk{width:52px;height:52px;margin:0;border-radius:14px;box-shadow:0 8px 20px -10px rgba(21,24,38,.55)}
+.home h1{margin:0;font-size:34px;line-height:1.05;letter-spacing:-.02em}
+.home .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.home .hm-tag{margin:14px 0 20px;color:var(--mute);font-size:15px;line-height:1.45}
+.home button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.home .hm-play{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:0;padding:18px 76px 18px 20px;border:0;border-radius:20px;text-align:left;color:#fff;
+ background:radial-gradient(120% 140% at 100% 0%,rgba(255,255,255,.22),rgba(255,255,255,0) 55%),linear-gradient(135deg,var(--hot),#C2185B);box-shadow:0 14px 30px -14px var(--hot);transition:transform .15s}
+.home .hm-play:active{transform:scale(.985)}
+.home .hm-pk{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.home .hm-play b{font-size:28px;line-height:1.1;letter-spacing:-.01em}
+.home .hm-ps{font-size:14px;opacity:.9}
+.home .hm-bar{display:block;width:100%;height:5px;margin-top:10px;border-radius:9px;background:rgba(255,255,255,.28);overflow:hidden}
+.home .hm-bar i{display:block;height:100%;border-radius:9px;background:#fff}
+.home .hm-go{position:absolute;right:18px;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;background:#fff;color:var(--hot);display:grid;place-items:center}
+.home .hm-go svg{width:22px;height:22px;margin-left:2px}
+.home .hm-modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.home .hm-mode{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:0;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--panel2);text-align:left;transition:transform .15s,border-color .15s}
+.home .hm-mode:hover{border-color:var(--mute)}.home .hm-mode:active{transform:scale(.98)}
+.home .hm-mode b{font-size:17px;margin-top:8px}
+.home .hm-mode span:not(.hm-ic){font-size:13px;color:var(--mute);line-height:1.35}
+.home .hm-mode small{margin-top:6px;font-size:12px;font-weight:600;color:var(--ink);opacity:.75}
+.home .hm-ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--panel);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.home #mX .hm-ic{color:#7C5CFF}.home #mC .hm-ic{color:var(--acc)}
+.home .hm-ic svg{width:21px;height:21px}
+.home .hm-foot{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.home .hm-chip{display:flex;flex-direction:column;align-items:center;gap:5px;min-height:0;padding:8px 2px;border:0;border-radius:12px;background:none;color:var(--mute);font-size:12px;font-weight:500;line-height:1.2;text-align:center}
+.home .hm-chip:hover{background:var(--panel2);color:var(--ink)}
+.home .hm-chip svg{width:22px;height:22px}
+.home .hm-chip.off svg{opacity:.45}
+.home .hm-ver{margin:12px 0 0;text-align:center;font-size:12px}
+@media (max-height:500px){.card .home h1{display:none}.home .hm-hd{display:none}.home .hm-tag{display:none}
+ .home .hm-play{padding:12px 64px 12px 18px;border-radius:16px}.home .hm-play b{font-size:22px}.home .hm-bar{margin-top:6px}.home .hm-go{width:40px;height:40px;margin-top:-20px}
+ .home .hm-modes{margin-top:8px}.home .hm-mode{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:10px;padding:10px 12px}.home .hm-mode b{margin:0;font-size:16px}.home .hm-mode span:not(.hm-ic){display:none}.home .hm-mode small{margin:0 0 0 auto}.home .hm-ic{width:30px;height:30px}
+ .home .hm-foot{margin-top:8px;padding-top:6px}.home .hm-chip{flex-direction:row;justify-content:center;padding:6px 2px}.home .hm-chip svg{width:18px;height:18px}.home .hm-ver{display:none}}
 </style>
 </head>
 <body>
@@ -387,10 +425,10 @@ const PALS={
 let PAL=PALS.light;
 const MQD=matchMedia('(prefers-color-scheme: dark)');
 const themePref=()=>{const t=store.get().theme;return t==='light'||t==='dark'?t:'auto'};
-function applyTheme(){const m=themePref(),dk=m==='dark'||(m==='auto'&&MQD.matches);PAL=dk?PALS.dark:PALS.light;document.documentElement.dataset.theme=dk?'dark':'light';const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=dk?'#13151E':'#FFFFFF';const b=document.getElementById('bT');if(b){b.innerHTML=dk?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6z" fill="currentColor"/></svg>';const l=dk?'Switch to light mode':'Switch to dark mode';b.setAttribute('aria-label',l);b.title=l}const o=document.getElementById('oT');if(o)o.textContent=themeLbl();if(typeof G!=='undefined'&&G&&V.cs)drawBg()}
+function applyTheme(){const m=themePref(),dk=m==='dark'||(m==='auto'&&MQD.matches);PAL=dk?PALS.dark:PALS.light;document.documentElement.dataset.theme=dk?'dark':'light';const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=dk?'#13151E':'#FFFFFF';const b=document.getElementById('bT');if(b){b.innerHTML=dk?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6z" fill="currentColor"/></svg>';const l=dk?'Switch to light mode':'Switch to dark mode';b.setAttribute('aria-label',l);b.title=l}const o=document.getElementById('oT');if(o){const l=o.querySelector('.l');if(l)l.textContent=themeLbl().replace('Theme: ','');else o.textContent=themeLbl()}if(typeof G!=='undefined'&&G&&V.cs)drawBg()}
 const themeLbl=()=>{const m=themePref();return 'Theme: '+m[0].toUpperCase()+m.slice(1)};
 function cycleTheme(){const m=themePref(),n=m==='auto'?'light':m==='light'?'dark':'auto';store.set({theme:n});applyTheme()}
-const KEY='bg27-gridlock',VER='3.3',VDATE='18 Dec 2026';
+const KEY='bg27-gridlock',VER='3.4',VDATE='18 Dec 2026';
 if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window&&!location.search.includes('nosw'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},set(o){try{localStorage.setItem(KEY,JSON.stringify(Object.assign(store.get(),o)))}catch(e){}}};
 
@@ -1389,12 +1427,21 @@ function showHome(){
  ovc.classList.remove('wide');
  const P=prog(),st=store.get(),tot=Object.values(P.s).reduce((a,b)=>a+(+b||0),0),sc=Object.values(Object.assign({score:{}},st.cls).score||{}).map(Number).filter(v=>v>0),best=sc.length?Math.max(...sc):0;
  if(!G)newGame(P.u,null,true);
- ovc.innerHTML=`${MARK}<p class="k">BG27</p><h1>GridLock</h1><p>Build a maze, stretch the enemy route and hold the core.</p>
- <div class="lvi"><span><small>Levels</small>Level ${P.u} of ${LMAX} unlocked · ${tot} ★</span><span><small>Classic best</small>${best?best.toLocaleString('en-GB')+' points':'No score yet'}</span></div>
- <div class="btns"><button id="hL" class="pri">Play levels</button><button id="mX">Challenge</button><button id="mC">Classic</button></div>
- <div class="btns" style="margin-top:8px"><button id="oL">All levels</button><button id="oS">${SND.m?'Sound: off':'Sound: on'}</button><button id="oT">${themeLbl()}</button></div>
- <div class="btns" style="margin-top:8px"><button id="oHelp">Help and guide</button></div>
- <p class="sml ver">Version ${VER} · ${VDATE}${navigator.onLine===false?' · offline':''}</p>`;
+ const cs=Object.values(Object.assign({score:{}},st.ch).score||{}).map(Number).filter(v=>v>0),cbest=cs.length?Math.max(...cs):0,pc=Math.round(P.u/LMAX*100),fmt=v=>v.toLocaleString('en-GB');
+ const IC={go:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>',
+  ch:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 8h5v4h5v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="8" r="1.6" fill="currentColor"/></svg>',
+  cl:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8 7.5 9.5 4.3-1.5 7.5-4.9 7.5-9.5V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.8 12.2 11 14.4l4.4-4.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  snd:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M17.8 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
+  th:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>',
+  hp:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.7.3-1 .8-1 1.5v.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1.2" fill="currentColor"/></svg>',
+  ls:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'};
+ ovc.innerHTML=`<div class="home"><div class="hm-hd">${MARK}<div><p class="k">BG27</p><h1>GridLock</h1></div></div>
+ <p class="hm-tag">Build a maze, stretch the enemy route and hold the core.</p>
+ <button id="hL" class="hm-play"><span class="hm-pk">${P.u>1?'Continue':'Start'}</span><b>Level ${P.u}</b><span class="hm-ps">${tot} ★ · ${P.u} of ${LMAX} unlocked</span><i class="hm-bar"><i style="width:${Math.max(2,pc)}%"></i></i><span class="hm-go">${IC.go}</span></button>
+ <div class="hm-modes"><button id="mX" class="hm-mode"><span class="hm-ic">${IC.ch}</span><b>Challenge</b><span>${MAPK.length} maps, a tower limit</span><small>${cbest?'Best '+fmt(cbest):'No score yet'}</small></button>
+ <button id="mC" class="hm-mode"><span class="hm-ic">${IC.cl}</span><b>Classic</b><span>Pick a difficulty, 20 waves</span><small>${best?'Best '+fmt(best):'No score yet'}</small></button></div>
+ <div class="hm-foot"><button id="oL" class="hm-chip">${IC.ls}<span class="l">All levels</span></button><button id="oS" class="hm-chip">${IC.snd}<span class="l">${SND.m?'Sound: off':'Sound: on'}</span></button><button id="oT" class="hm-chip">${IC.th}<span class="l">${themeLbl().replace('Theme: ','')}</span></button><button id="oHelp" class="hm-chip">${IC.hp}<span class="l">Help</span></button></div>
+ <p class="sml ver hm-ver">Version ${VER} · ${VDATE}${navigator.onLine===false?' · offline':''}</p></div>`;
  ov.hidden=false;
 }
 const showStart=showHome;
@@ -1485,7 +1532,7 @@ ovc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
  else if(b.id==='oQ'&&G&&G.L.cls){G=null;showClassic()}
  else if(b.id==='oQ'||b.id==='oL'){if(G&&G.state!=='menu'&&b.id==='oQ')G.paused=true;showLevels()}
  else if(b.id==='oB'){if(G&&!G.L.cls&&(G.state==='build'||G.state==='wave'))showMenu();else showLevel(menuLv||prog().u)}
- else if(b.id==='oS'){setMute(!SND.m);b.textContent=SND.m?'Sound: off':'Sound: on'}
+ else if(b.id==='oS'){setMute(!SND.m);(b.querySelector('.l')||b).textContent=SND.m?'Sound: off':'Sound: on';b.classList.toggle('off',SND.m)}
  else if(b.id==='oT')cycleTheme()
  else if(b.id==='oHelp'){HELPFROM=(G&&(G.state==='build'||G.state==='wave'))?'menu':'home';showHelp(HELPTAB)}
  else if(b.dataset.ht){showHelp(b.dataset.ht)}
