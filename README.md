@@ -8,7 +8,7 @@ The whole game is one file, `index.html` (plain HTML, CSS and JavaScript, no bui
 
 ## How to play
 
-- Pick a tower from the bottom bar (or press 1–6), then click or tap an empty tile. On a touchscreen, drag to preview the tile and lift your finger to build.
+- Pick a tower from the bottom bar (or press 1–6), then click an empty tile. On a touchscreen, the first tap shows a preview (the tower's range and the new route) and a second tap on the same tile builds it.
 - The dashed line is the enemies' route. Before you build, the game shows how the route would change ("Route +3"). You can't seal the route completely.
 - Kills earn energy. Tap a tower to upgrade it (up to level 3), move it, sell it or change its targeting. Anything built since the last wave refunds in full.
 - Press **Launch wave** (or Space) to start. You can call the next wave early for bonus energy.
