@@ -15,6 +15,8 @@ The whole game is one file, `index.html` (plain HTML, CSS and JavaScript, no bui
 - From wave 8, Darts and Phantoms route around your strongest coverage; from wave 13, every unit does.
 - Every fifth wave brings a boss: Bastion (shield), Disruptor (switches towers off), Hive (releases Swarm units) and Core Breaker (all of these).
 
+On iPhone or iPad, open the link in Safari and choose Share → Add to Home Screen to play it full screen like an app. It works in portrait and landscape; if you rotate mid-game, the board turns to fit.
+
 Keys: 1–6 towers, Space launch, U upgrade, M move, Del sell, Esc cancel, P pause, F speed.
 
 ## Towers
