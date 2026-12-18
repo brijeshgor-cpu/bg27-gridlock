@@ -111,6 +111,7 @@ header{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var
 .ov{position:fixed;inset:0;display:flex;padding:20px;background:var(--ovbg);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);z-index:5;overflow:auto}
 .ov[hidden]{display:none}
 .card{margin:auto;width:min(460px,100%);background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:var(--shadow)}
+.bk{min-height:34px;min-width:0;border:0;background:none;padding:0 6px;margin:-10px 0 8px -6px;color:var(--mute);font-weight:600;font-size:14px}.bk:hover{color:var(--ink)}
 .card .mk{width:56px;height:56px;margin-bottom:16px}
 .card .k{margin:0;color:var(--mute);font-size:14px;font-weight:500}
 .card h1{margin:2px 0 8px;font:700 44px/1.05 'Space Grotesk',sans-serif;letter-spacing:-.02em}
@@ -1016,7 +1017,7 @@ function showLevel(n){
  const L=G.L,tw=L.tw?TWISTS[L.tw]:null,cont=sv&&sv.v===2&&sv.d===n,first=n===1&&!P.s[1];
  const twd=tw?(L.tw==='ban'?TT[L.ban].n+' towers are unavailable.':tw.d):'';
  store.set({mode:'lv'});
- ovc.innerHTML=`${modeSeg('lv')}${MARK}<p class="k" style="color:${SECT[L.sec][1]}">Sector ${L.sec+1} · ${SECT[L.sec][0]}</p><h1>Level ${n}</h1>
+ ovc.innerHTML=`<button class="bk" id="oH">‹ Main menu</button>${modeSeg('lv')}${MARK}<p class="k" style="color:${SECT[L.sec][1]}">Sector ${L.sec+1} · ${SECT[L.sec][0]}</p><h1>Level ${n}</h1>
  <p>${LAYD[L.lay]} ${L.wn} waves on ${ROCKD[L.rock.style]}.</p>
  <div class="lvi"><span><small>Bosses</small>${L.bosses.join(', ')}</span>${L.newU.length?`<span><small>New enemy</small>${L.newU.join(', ')}</span>`:''}${tw?`<span class="tw2"><small>Twist · ${tw.n}</small>${twd}</span>`:''}<span><small>Best</small>${P.s[n]?starRow(P.s[n])+' '+(P.b[n]||0).toLocaleString('en-GB'):'Not cleared yet'}</span></div>
  ${first?`<ul class="how">
@@ -1030,12 +1031,21 @@ function showLevel(n){
  ov.hidden=false;
 }
 const modeSeg=m=>`<div class="seg mode" role="group" aria-label="Mode"><button id="mL" class="${m==='lv'?'on':''}">Levels</button><button id="mC" class="${m==='cls'?'on':''}">Classic</button></div>`;
-const showStart=()=>{const st=store.get(),sv=st.save;if(st.mode==='cls')showClassic();else showLevel(sv&&sv.v===2&&typeof sv.d==='number'?sv.d:prog().u)};
+function showHome(){
+ const P=prog(),st=store.get(),tot=Object.values(P.s).reduce((a,b)=>a+(+b||0),0),sc=Object.values(Object.assign({score:{}},st.cls).score||{}).map(Number).filter(v=>v>0),best=sc.length?Math.max(...sc):0;
+ if(!G)newGame(P.u,null,true);
+ ovc.innerHTML=`${MARK}<p class="k">BG27</p><h1>GridLock</h1><p>Build a maze, stretch the enemy route and hold the core.</p>
+ <div class="lvi"><span><small>Levels</small>Level ${P.u} of ${LMAX} unlocked · ${tot} ★</span><span><small>Classic best</small>${best?best.toLocaleString('en-GB')+' points':'No score yet'}</span></div>
+ <div class="btns"><button id="hL" class="pri">Play levels</button><button id="mC">Classic</button></div>
+ <div class="btns" style="margin-top:8px"><button id="oL">All levels</button><button id="oS">${SND.m?'Sound: off':'Sound: on'}</button><button id="oT">${themeLbl()}</button></div>`;
+ ov.hidden=false;
+}
+const showStart=showHome;
 let menuDiff=store.get().diff||'std';
 function showClassic(){
  store.set({mode:'cls'});const st=store.get(),sv=st.csave,C=Object.assign({best:{},score:{}},st.cls),cont=sv&&sv.v===2&&sv.d===menuDiff;
  if(!G||G.state!=='menu'||G.d!==menuDiff)newGame(menuDiff,null,true);
- ovc.innerHTML=`${modeSeg('cls')}${MARK}<p class="k">Classic</p><h1>GridLock</h1><p>The original game: one map, ${CW.length} waves, a boss every fifth wave. Play for the highest score.</p>
+ ovc.innerHTML=`<button class="bk" id="oH">‹ Main menu</button>${modeSeg('cls')}${MARK}<p class="k">Classic</p><h1>GridLock</h1><p>The original game: one map, ${CW.length} waves, a boss every fifth wave. Play for the highest score.</p>
  <div class="seg" id="dseg" role="group" aria-label="Difficulty">${Object.entries(DIFF).map(([k,v])=>`<button data-d="${k}" class="${menuDiff===k?'on':''}">${v.n}</button>`).join('')}</div>
  <div class="lvi"><span><small>Best on ${DIFF[menuDiff].n}</small>${C.score[menuDiff]?C.score[menuDiff].toLocaleString('en-GB')+' points · '+C.best[menuDiff]+' waves held':'No score yet'}</span><span><small>Score multiplier</small>× ${DIFF[menuDiff].sm}</span></div>
  <div class="btns">${cont?`<button id="oC" class="pri">Continue · wave ${sv.wave+1}</button><button id="oN">New game</button>`:`<button id="oN" class="pri">Start</button>`}</div>
@@ -1048,12 +1058,12 @@ function showClassicEnd(win,held,sc,pb){
  ovc.innerHTML=`${MARK}<p class="k">Classic · ${D}</p><h2>${win?'Grid secured':'Core breached'}</h2><p>${win?'All '+WN+' waves held, the Core Breaker included.':'The core fell during wave '+G.wave+'.'}</p>
  <div class="sc"><b>${f(sc.total)}</b><span>${nb?(pb?'New best score · previous '+f(pb):'First score on '+D):'Best on '+D+': '+f(pb)}</span></div>
  <div class="brk">${sc.parts.map(([l,d,v])=>`<span>${l}</span><small>${d}</small><em>${f(v)}</em>`).join('')}<span>Difficulty</span><small>${D}</small><em>× ${sc.m}</em></div>
- <div class="btns"><button id="oX" class="pri">Play again</button><button id="oQ">Menu</button></div>`;
+ <div class="btns"><button id="oX" class="pri">Play again</button><button id="oQ">Classic</button><button id="oH">Main menu</button></div>`;
  ov.hidden=false;
 }
 function showLevels(){
  const P=prog(),tot=Object.values(P.s).reduce((a,b)=>a+b,0);
- let h=`<div class="lvh"><h2>Levels</h2><span><b>${tot}</b> / ${LMAX*3} ★</span><button class="x" id="oB" aria-label="Back">×</button></div>`;
+ let h=`<button class="bk" id="oH">‹ Main menu</button><div class="lvh"><h2>Levels</h2><span><b>${tot}</b> / ${LMAX*3} ★</span><button class="x" id="oB" aria-label="Back">×</button></div>`;
  for(let q=0;q<10;q++){h+=`<h3 style="color:${SECT[q][1]}">${q+1} · ${SECT[q][0]}</h3><div class="lvg">`;
   for(let n=q*10+1;n<=q*10+10;n++){const lk=n>P.u,cur=n===P.u&&!P.s[n];h+=`<button data-l="${n}" class="lt${cur?' cur':''}" ${lk?'disabled':''} style="--c:${SECT[q][1]}"><b>${n}</b><span>${lk?'🔒':starRow(P.s[n]||0)}</span></button>`}
   h+='</div>'}
@@ -1061,7 +1071,7 @@ function showLevels(){
  const c=ovc.querySelector('.lt.cur')||ovc.querySelector(`[data-l="${P.u}"]`);if(c)c.scrollIntoView({block:'center'});
 }
 function showMenu(){
- ovc.innerHTML=`${MARK}<h2>Paused</h2><p>${G.L.cls?'Classic, '+DIFF[G.L.cls].n:'Level '+G.d}, wave ${G.wave} of ${WN}. Your progress is saved at the start of each wave.</p><div class="btns"><button id="oR" class="pri">Resume</button><button id="oX">Restart</button><button id="oQ">${G.L.cls?'Menu':'Levels'}</button></div><div class="btns" style="margin-top:8px"><button id="oS">${SND.m?'Sound: off':'Sound: on'}</button><button id="oT">${themeLbl()}</button></div>`;
+ ovc.innerHTML=`${MARK}<h2>Paused</h2><p>${G.L.cls?'Classic, '+DIFF[G.L.cls].n:'Level '+G.d}, wave ${G.wave} of ${WN}. Your progress is saved at the start of each wave.</p><div class="btns"><button id="oR" class="pri">Resume</button><button id="oX">Restart</button><button id="oQ">${G.L.cls?'Menu':'Levels'}</button></div><div class="btns" style="margin-top:8px"><button id="oH">Main menu</button><button id="oS">${SND.m?'Sound: off':'Sound: on'}</button><button id="oT">${themeLbl()}</button></div>`;
  ov.hidden=false;
 }
 function showEnd(win,held,sc,pb,stars,ps){
@@ -1070,13 +1080,15 @@ function showEnd(win,held,sc,pb,stars,ps){
  ${win?`<div class="bstars">${starRow(stars)}</div>`:''}<p>${win?(stars<3?'Finish with the core at 90% or more for three stars.':'Three stars: the core barely took a scratch.')+(stars>ps&&ps?' New best.':''):'The core fell during wave '+G.wave+' of '+WN+'.'}</p>
  <div class="sc"><b>${f(sc.total)}</b><span>${nb?(pb?'New best score · previous '+f(pb):'First score on this level'):'Best on this level: '+f(pb)}</span></div>
  <div class="brk">${sc.parts.map(([l,d,v])=>`<span>${l}</span><small>${d}</small><em>${f(v)}</em>`).join('')}<span>Level</span><small>${n}</small><em>× ${sc.m}</em></div>
- <div class="btns">${more?`<button id="oNx" class="pri">Next: level ${n+1}</button><button id="oX">Replay</button>`:`<button id="oX" class="pri">${win?'Replay':'Retry'}</button>`}<button id="oL">Levels</button></div>`;
+ <div class="btns">${more?`<button id="oNx" class="pri">Next: level ${n+1}</button><button id="oX">Replay</button>`:`<button id="oX" class="pri">${win?'Replay':'Retry'}</button>`}<button id="oL">Levels</button></div><div class="btns" style="margin-top:8px"><button id="oH">Main menu</button></div>`;
  ov.hidden=false;
 }
 ovc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ovc.classList.remove('wide');
  if(b.dataset.l){showLevel(+b.dataset.l);return}
  if(b.dataset.d){menuDiff=b.dataset.d;store.set({diff:menuDiff});showClassic();return}
  if(b.id==='mL'){showLevel(prog().u);return}
+ if(b.id==='hL'){const sv=store.get().save;showLevel(sv&&sv.v===2&&typeof sv.d==='number'?sv.d:prog().u);return}
+ if(b.id==='oH'){if(G&&(G.state==='build'||G.state==='wave')){G.paused=true;$('pz').hidden=false}showHome();return}
  if(b.id==='mC'){showClassic();return}
  if(b.id==='oN'){const c=store.get().mode==='cls';store.set(c?{csave:null}:{save:null});ov.hidden=true;newGame(c?menuDiff:menuLv)}
  else if(b.id==='oC'){const st=store.get(),sv=st.mode==='cls'?st.csave:st.save;ov.hidden=true;try{newGame(sv.d,sv)}catch(err){store.set(st.mode==='cls'?{csave:null}:{save:null});G=null;showStart()}}
