@@ -1,10 +1,19 @@
 # BG27 GridLock
 
-A minimalist tower defence game. Defend the energy core across 20 waves by placing geometric towers on a grid. Every tower you place changes the route enemies take, so the strategy is to build a maze that makes them walk further through your fire.
+A minimalist tower defence game. Defend the energy core across 100 levels by placing geometric towers on a grid. Every tower you place changes the route enemies take, so the strategy is to build a maze that makes them walk further through your fire.
 
 **Play it:** https://brijeshgor-cpu.github.io/bg27-gridlock/
 
 The whole game is one file, `index.html` (plain HTML, CSS and JavaScript, no build step). Open it in a browser to play.
+
+## Levels
+
+- 100 levels in ten sectors of ten (Outskirts, Relay, Foundry, Lattice, Static, Undertow, Spire, Nullfield, Crucible, Core). Each sector has its own colour.
+- Clear a level to unlock the next. Stars: 1 for clearing, 2 with the core at 50%+, 3 with it at 90%+.
+- Level 1 is 8 waves (about 5 minutes). Levels grow by a wave every two or three levels, reaching 20 waves (10–20 minutes) at level 30.
+- Every level has its own map: board size, where the entries and core sit (straight, offset, side edge, core inside the grid, two entries, or a pincer from both sides) and the pylon pattern (scattered, clusters, ridges or open).
+- Enemy health rises with the level, new enemy types arrive in the early levels, and adaptive routing starts earlier the further you go.
+- From level 4 most levels have a twist: Rich seams, Lean supply, Overdrive, Supply cut (one tower type unavailable), Plated, Fragile core or Cunning.
 
 ## How to play
 
@@ -12,8 +21,8 @@ The whole game is one file, `index.html` (plain HTML, CSS and JavaScript, no bui
 - The dashed line is the enemies' route. Before you build, the game shows how the route would change ("Route +3"). You can't seal the route completely.
 - Kills earn energy. Tap a tower to upgrade it (up to level 3), move it, sell it or change its targeting. Anything built since the last wave refunds in full.
 - Press **Launch wave** (or Space) to start. You can call the next wave early for bonus energy.
-- From wave 8, Darts and Phantoms route around your strongest coverage; from wave 13, every unit does.
-- Every fifth wave brings a boss: Bastion (shield), Disruptor (switches towers off), Hive (releases Swarm units) and Core Breaker (all of these).
+- From level 6, Darts and Phantoms start routing around your strongest coverage partway through a level; from level 20, every unit does later in the level.
+- Every fifth wave and the last wave bring a boss: Bastion (shield), Disruptor from level 8 (switches towers off), Hive from level 15 (releases Swarm units) and Core Breaker from level 25 (all of these).
 
 On iPhone or iPad, open the link in Safari and choose Share → Add to Home Screen to play it full screen like an app. It works in portrait and landscape; if you rotate mid-game, the board turns to fit.
 
@@ -34,14 +43,14 @@ Keys: 1–6 towers, Space launch, U upgrade, M move, Del sell, Esc cancel, P pau
 
 | Part | Points |
 |---|---|
-| Waves held | Wave *n* is worth 100 × *n* (21,000 for all 20) |
+| Waves held | Wave *n* is worth 100 × *n* (21,000 for 20 waves) |
 | Enemies | 2 × the energy each kill paid |
 | Core left | 250 per point of core health |
 | Early calls | 150 per wave called early |
 | Victory | 5,000 |
-| Difficulty | × 0.75 Calm, × 1 Standard, × 1.5 Hard |
+| Level | × 1 at level 1, rising to × 4 at level 100 |
 
-Progress saves at the start of each wave, and best scores are kept per difficulty, in the browser's local storage.
+Progress saves at the start of each wave. Unlocked levels, stars and best scores are kept in the browser's local storage.
 
 ## Hosting
 
