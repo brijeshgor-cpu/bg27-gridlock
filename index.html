@@ -113,7 +113,7 @@ header{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var
 .tb .tc svg{width:12px;height:12px}
 .tb kbd{position:absolute;top:5px;left:7px;font:500 13px Inter,sans-serif;color:var(--kbd)}
 .tb.on{border-color:var(--c);background:var(--tbon);box-shadow:inset 0 0 0 1.5px var(--c),0 6px 18px -6px var(--c)}
-.tb.no{opacity:.45}
+.tb.no{opacity:1}
 .tb.no .tc{color:var(--nofg)}
 #go{flex:none;min-width:184px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 18px;border-radius:12px;background:var(--hot);color:#fff;border:0;text-align:left;box-shadow:0 8px 22px -8px var(--hot)}
 #go b{font:700 17px 'Space Grotesk',sans-serif}
@@ -271,7 +271,7 @@ header{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var
  .tb .tc{font-size:13px;font-weight:700;color:var(--ink)}
  .tb .tc svg{display:inline!important}
  .tb.no{opacity:1}
- .tb.no>svg{filter:grayscale(1);opacity:.35}
+ .tb.no>svg{filter:none;opacity:1}
  .tb.no .tn{color:var(--mute)}
  .tb.no .tc{color:var(--chipfg);background:var(--chipbg);border-radius:6px;padding:1px 5px}
  .tb.no .tc svg{display:none!important}
@@ -340,15 +340,15 @@ const bg=document.createElement('canvas'),bx=bg.getContext('2d');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FOE='#FF3D3D',ACC='#16C47F',BODY='#E6E9F2',BODY2='#8A90A6';
 const PALS={
- light:{dark:0,bg0:'#FFFFFF',bg1:'#ECEEF5',dot:'rgba(30,40,90,.07)',hs1:'rgba(30,40,90,.05)',hs2:'rgba(30,40,90,.07)',fr0:'#FFFFFF',fr1:'#F2F4F9',frHi:'rgba(255,255,255,.9)',well:'#E4E7F0',tsh:'#D5D9E4',t0:'#FAFBFD',t1:'#F0F2F7',tHi:'rgba(255,255,255,1)',tX:'rgba(30,40,90,.07)',rs1:'rgba(30,35,80,.08)',rs2:'rgba(30,35,80,.16)',rS0:'#1B1E30',rS1:'#131524',rT0:'#3C4163',rT1:'#262A40',rHi:'rgba(255,255,255,.2)',cw:'#DDF6EA',cr:'rgba(22,196,127,.22)',ts1:'rgba(30,35,80,.07)',ts2:'rgba(30,35,80,.13)',ws0:'#6E7488',ws1:'#5A6074',wt0:'#B4B9C9',wt1:'#959BB0',tb0:'#D3D8E4',tb1:'#FFFFFF',tb2:'#EEF1F7',tint:'30',tHi2:'rgba(255,255,255,.9)',metal:'#5B6174',offOv:'rgba(240,242,248,.72)',esh:'rgba(30,35,80,.16)',hpBg:'rgba(21,24,38,.55)',hp0:'#3BE39A',hp1:'#0E9F63',csh:'#BFE9D4',c0:'#FFFFFF',c1:'#E3F7EE',cTr:'#D5DAE5',ent:'#FFD9D9',band:'rgba(124,58,237,.07)',rGlow:'rgba(124,58,237,.16)',rDash:'#7C3AED',pvPath:'rgba(21,24,38,.55)',pill:'#151826',pillNeu:'#D5D9E3',txtSt:'rgba(255,255,255,.95)',gold:'#E09A00',smart:'rgba(255,61,61,.6)',bad:'rgba(255,61,61,.14)'},
- dark:{dark:1,bg0:'#12141D',bg1:'#07080C',dot:'rgba(160,170,210,.06)',hs1:'rgba(0,0,0,.35)',hs2:'rgba(0,0,0,.45)',fr0:'#1D2030',fr1:'#12141D',frHi:'rgba(255,255,255,.07)',well:'#090A10',tsh:'#090A10',t0:'#1E2130',t1:'#171A26',tHi:'rgba(255,255,255,.05)',tX:'rgba(255,255,255,.04)',rs1:'rgba(0,0,0,.28)',rs2:'rgba(0,0,0,.45)',rS0:'#2A2E45',rS1:'#1C1F31',rT0:'#585F86',rT1:'#3E4463',rHi:'rgba(255,255,255,.14)',cw:'#0D2119',cr:'rgba(22,196,127,.14)',ts1:'rgba(0,0,0,.25)',ts2:'rgba(0,0,0,.4)',ws0:'#2E3346',ws1:'#20243A',wt0:'#646B8E',wt1:'#4A5070',tb0:'#0C0D14',tb1:'#2A2E42',tb2:'#1A1D2B',tint:'26',tHi2:'rgba(255,255,255,.1)',metal:'#B4BACB',offOv:'rgba(6,7,12,.58)',esh:'rgba(0,0,0,.4)',hpBg:'rgba(0,0,0,.6)',hp0:'#FFFFFF',hp1:'#B9C0D2',csh:'#08150F',c0:'#173326',c1:'#0D1C15',cTr:'#232838',ent:'#3A1820',band:'rgba(167,139,250,.08)',rGlow:'rgba(167,139,250,.2)',rDash:'#A78BFA',pvPath:'rgba(243,244,248,.8)',pill:'#F3F4F8',pillNeu:'#5B6174',txtSt:'rgba(6,7,12,.85)',gold:'#FFB800',smart:'rgba(255,77,77,.6)',bad:'rgba(255,77,77,.2)'}};
+ light:{dark:0,bg0:'#FFFFFF',bg1:'#ECEEF5',dot:'rgba(30,40,90,.07)',hs1:'rgba(30,40,90,.05)',hs2:'rgba(30,40,90,.07)',fr0:'#FFFFFF',fr1:'#F2F4F9',frHi:'rgba(255,255,255,.9)',well:'#E4E7F0',tsh:'#D5D9E4',t0:'#FAFBFD',t1:'#F0F2F7',tHi:'rgba(255,255,255,1)',tX:'rgba(30,40,90,.07)',rs1:'rgba(30,35,80,.08)',rs2:'rgba(30,35,80,.16)',rS0:'#1B1E30',rS1:'#131524',rT0:'#3C4163',rT1:'#262A40',rHi:'rgba(255,255,255,.2)',cw:'#DDF6EA',cr:'rgba(22,196,127,.22)',ts1:'rgba(30,35,80,.07)',ts2:'rgba(30,35,80,.13)',ws0:'#6D3FE0',ws1:'#5A2FC4',wt0:'#B79CFF',wt1:'#8B5CF6',tb0:'#D3D8E4',tb1:'#FFFFFF',tb2:'#EEF1F7',tint:'30',tHi2:'rgba(255,255,255,.9)',metal:'#5B6174',offOv:'rgba(240,242,248,.72)',esh:'rgba(30,35,80,.16)',hpBg:'rgba(21,24,38,.55)',hp0:'#3BE39A',hp1:'#0E9F63',csh:'#BFE9D4',c0:'#FFFFFF',c1:'#E3F7EE',cTr:'#D5DAE5',ent:'#FFD9D9',band:'rgba(124,58,237,.07)',rGlow:'rgba(124,58,237,.16)',rDash:'#7C3AED',pvPath:'rgba(21,24,38,.55)',pill:'#151826',pillNeu:'#D5D9E3',txtSt:'rgba(255,255,255,.95)',gold:'#E09A00',smart:'rgba(255,61,61,.6)',bad:'rgba(255,61,61,.14)'},
+ dark:{dark:1,bg0:'#12141D',bg1:'#07080C',dot:'rgba(160,170,210,.06)',hs1:'rgba(0,0,0,.35)',hs2:'rgba(0,0,0,.45)',fr0:'#1D2030',fr1:'#12141D',frHi:'rgba(255,255,255,.07)',well:'#090A10',tsh:'#090A10',t0:'#1E2130',t1:'#171A26',tHi:'rgba(255,255,255,.05)',tX:'rgba(255,255,255,.04)',rs1:'rgba(0,0,0,.28)',rs2:'rgba(0,0,0,.45)',rS0:'#2A2E45',rS1:'#1C1F31',rT0:'#585F86',rT1:'#3E4463',rHi:'rgba(255,255,255,.14)',cw:'#0D2119',cr:'rgba(22,196,127,.14)',ts1:'rgba(0,0,0,.25)',ts2:'rgba(0,0,0,.4)',ws0:'#4B2A9E',ws1:'#38207A',wt0:'#A385FF',wt1:'#7C4DFF',tb0:'#0C0D14',tb1:'#2A2E42',tb2:'#1A1D2B',tint:'26',tHi2:'rgba(255,255,255,.1)',metal:'#B4BACB',offOv:'rgba(6,7,12,.58)',esh:'rgba(0,0,0,.4)',hpBg:'rgba(0,0,0,.6)',hp0:'#FFFFFF',hp1:'#B9C0D2',csh:'#08150F',c0:'#173326',c1:'#0D1C15',cTr:'#232838',ent:'#3A1820',band:'rgba(167,139,250,.08)',rGlow:'rgba(167,139,250,.2)',rDash:'#A78BFA',pvPath:'rgba(243,244,248,.8)',pill:'#F3F4F8',pillNeu:'#5B6174',txtSt:'rgba(6,7,12,.85)',gold:'#FFB800',smart:'rgba(255,77,77,.6)',bad:'rgba(255,77,77,.2)'}};
 let PAL=PALS.light;
 const MQD=matchMedia('(prefers-color-scheme: dark)');
 const themePref=()=>{const t=store.get().theme;return t==='light'||t==='dark'?t:'auto'};
 function applyTheme(){const m=themePref(),dk=m==='dark'||(m==='auto'&&MQD.matches);PAL=dk?PALS.dark:PALS.light;document.documentElement.dataset.theme=dk?'dark':'light';const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=dk?'#13151E':'#FFFFFF';const b=document.getElementById('bT');if(b){b.innerHTML=dk?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6z" fill="currentColor"/></svg>';const l=dk?'Switch to light mode':'Switch to dark mode';b.setAttribute('aria-label',l);b.title=l}const o=document.getElementById('oT');if(o)o.textContent=themeLbl();if(typeof G!=='undefined'&&G&&V.cs)drawBg()}
 const themeLbl=()=>{const m=themePref();return 'Theme: '+m[0].toUpperCase()+m.slice(1)};
 function cycleTheme(){const m=themePref(),n=m==='auto'?'light':m==='light'?'dark':'auto';store.set({theme:n});applyTheme()}
-const KEY='bg27-gridlock',VER='2.0',VDATE='18 Dec 2026';
+const KEY='bg27-gridlock',VER='2.1',VDATE='18 Dec 2026';
 if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window&&!location.search.includes('nosw'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},set(o){try{localStorage.setItem(KEY,JSON.stringify(Object.assign(store.get(),o)))}catch(e){}}};
 
@@ -359,7 +359,7 @@ const TT={
  beam:{n:'Beam',cost:120,col:'#FF2E93',lt:'#FFD3E8',dk:'#C21470',rng:2.9,dps:15,d:'Locks on and ramps to 3× damage. Ignores armour.'},
  nova:{n:'Nova',cost:140,col:'#FFB800',lt:'#FFEDB8',dk:'#C48A00',rng:3.4,dmg:34,rate:.55,splash:1.1,d:'Slow shells that burst on groups.'},
  stasis:{n:'Stasis',cost:80,col:'#00BFE0',lt:'#CCF4FB',dk:'#0090AB',rng:1.9,slow:.4,dps:3,d:'Slows units in range and reveals phased Phantoms.'},
- wall:{n:'Barrier',cost:12,col:'#8A90A6',rng:0,d:'Blocks a tile to stretch the route. No attack.'}
+ wall:{n:'Barrier',cost:12,col:'#8B5CF6',lt:'#E6DBFF',dk:'#6D3FE0',rng:0,d:'Blocks a tile to stretch the route. No attack.'}
 };
 const ORDER=['pulse','arc','beam','nova','stasis','wall'];
 const LV={dmg:[1,1.6,2.5],rng:[0,.3,.6],rate:[1,1.12,1.25],slow:[0,.08,.16]};
@@ -1031,12 +1031,12 @@ function draw(){
 /* ---------- UI ---------- */
 const BOLT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13.5h6L10 22l9-12h-6.2z" fill="#FFB800"/></svg>';
 function icon(k){const c=TT[k].col,B=TT[k].lt||BODY,S=TT[k].dk||BODY2;const m={
- pulse:`<rect x="10.8" y="2.5" width="2.4" height="8" rx="1" fill="${S}"/><rect x="6.5" y="8" width="11" height="11" rx="2.5" fill="${B}"/><circle cx="12" cy="13.5" r="2.4" fill="${c}"/>`,
- arc:`<path d="M12 3 21 12 12 21 3 12Z" fill="${B}"/><circle cx="12" cy="12" r="3.2" fill="${c}"/>`,
- beam:`<path d="M12 3 20 19H4Z" fill="${B}"/><circle cx="12" cy="10" r="2.2" fill="${c}"/>`,
- nova:`<path d="M12 3.5 19.4 7.75V16.25L12 20.5 4.6 16.25V7.75Z" fill="${B}"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="${c}" stroke-width="2"/>`,
- stasis:`<circle cx="12" cy="12" r="9" fill="none" stroke="${c}" stroke-width="1.6" stroke-dasharray="3 2.6"/><circle cx="12" cy="12" r="5.5" fill="${B}"/><circle cx="12" cy="12" r="2.4" fill="${c}"/>`,
- wall:`<rect x="4" y="5" width="16" height="15" rx="3" fill="#6E7488"/><rect x="4" y="4" width="16" height="13" rx="3" fill="#8A90A6"/><rect x="8" y="7" width="8" height="7" rx="1.6" fill="none" stroke="#C9CDD9" stroke-width="1.3"/>`};
+ pulse:`<rect x="10.8" y="2.5" width="2.4" height="8" rx="1" fill="${S}"/><rect x="6.5" y="8" width="11" height="11" rx="2.5" fill="${c}"/><circle cx="12" cy="13.5" r="2.4" fill="#fff"/>`,
+ arc:`<path d="M12 3 21 12 12 21 3 12Z" fill="${c}"/><circle cx="12" cy="12" r="3.2" fill="#fff"/>`,
+ beam:`<path d="M12 3 20 19H4Z" fill="${c}"/><circle cx="12" cy="13" r="2.4" fill="#fff"/>`,
+ nova:`<path d="M12 3.5 19.4 7.75V16.25L12 20.5 4.6 16.25V7.75Z" fill="${c}"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="#fff" stroke-width="2"/>`,
+ stasis:`<circle cx="12" cy="12" r="9" fill="none" stroke="${c}" stroke-width="1.8" stroke-dasharray="3 2.6"/><circle cx="12" cy="12" r="6" fill="${c}"/><circle cx="12" cy="12" r="2.4" fill="#fff"/>`,
+ wall:`<rect x="4" y="5" width="16" height="15" rx="3" fill="${S}"/><rect x="4" y="4" width="16" height="13" rx="3" fill="${c}"/><rect x="8" y="7" width="8" height="7" rx="1.6" fill="none" stroke="#fff" stroke-width="1.4"/>`};
  return `<svg viewBox="0 0 24 24" aria-hidden="true">${m[k]}</svg>`}
 $('tw').innerHTML=ORDER.map((k,i)=>`<button class="tb" id="tb-${k}" data-t="${k}" style="--c:${TT[k].col}" aria-label="${TT[k].n}, ${TT[k].cost} energy"><kbd>${i+1}</kbd>${icon(k)}<span class="tn">${TT[k].n}</span><span class="tc">${BOLT}${TT[k].cost}</span></button>`).join('');
 $('tw').addEventListener('click',e=>{const b=e.target.closest('.tb');if(b)setTool(b.dataset.t)});
