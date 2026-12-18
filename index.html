@@ -912,7 +912,7 @@ function draw(){
  if(pv){const[x,y]=cxy(pv.c),ty=G.tool==='move'?G.sel.t:G.tool,ok=!pv.why;
   if(ok){const gt={t:ty,x,y,lvl:G.tool==='move'?G.sel.lvl:1,ang:-Math.PI/2,off:0};if(ty!=='wall')ring(x,y,st(gt).rng,TT[ty].col,'12','90');drawTower(gt,true);
    const d=pv.delta,cost=G.tool==='move'?moveCost(G.sel):TT[ty].cost,poor=G.energy<cost;
-   const rt=d>0?'Route +'+d:d<0?'Route −'+(-d):'Route unchanged';pill(X(x),Y(y)-s*.8,poor?'Need '+Math.ceil(cost-G.energy)+' energy':G.pin===pv.c?rt+' · tap again to '+(G.tool==='move'?'move':'build'):rt,poor?'#FFB800':d>0?ACC:PAL.pillNeu)}
+   const rt=d>0?'Route +'+d:d<0?'Route −'+(-d):'Route unchanged';pill(X(x),Y(y)-s*.8,poor?'Need '+Math.ceil(cost-G.energy)+' energy':down?rt+' · lift to '+(G.tool==='move'?'move':'build'):rt,poor?'#FFB800':d>0?ACC:PAL.pillNeu)}
   else{cx.fillStyle=PAL.bad;rr(cx,X(x)-s/2+2,Y(y)-s/2+2,s-4,s-4,s*.16);cx.fill();cx.strokeStyle=FOE;cx.lineWidth=1.5;cx.stroke();
    if(pv.why==='block'||pv.why==='unit')pill(X(x),Y(y)-s*.8,pv.why==='block'?'Seals the route':'Unit on tile',FOE)}}
  else if(G.tool==='move'&&G.sel){const t=G.sel;cx.setLineDash([4,4]);cx.strokeStyle=TT[t.t].col;cx.lineWidth=1.5;rr(cx,X(t.x)-s/2+2,Y(t.y)-s/2+2,s-4,s-4,s*.16);cx.stroke();cx.setLineDash([])}
@@ -1097,10 +1097,9 @@ let down=false;
 cv.addEventListener('pointerdown',e=>{if(!G)return;down=true;setHov(cellAt(e))});
 cv.addEventListener('pointermove',e=>{if(!G)return;if(e.pointerType==='mouse'||down)setHov(cellAt(e));if(e.pointerType==='mouse'){const c=cellAt(e);cv.style.cursor=G.tool||(c>=0&&G.tmap[c])?'pointer':'default'}});
 cv.addEventListener('pointerup',e=>{if(!G||!down)return;down=false;const c=cellAt(e),touch=e.pointerType!=='mouse';
- if(touch&&c>=0&&G.tool&&!G.tmap[c]&&(G.state==='build'||G.state==='wave')&&G.pin!==c){G.pin=c;setHov(c);sfx('tick');return}
  G.pin=-1;if(c>=0)tap(c);if(touch)setHov(-1)});
 cv.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&G)setHov(-1)});
-cv.addEventListener('pointercancel',()=>{down=false;setHov(G&&G.pin>=0?G.pin:-1)});
+cv.addEventListener('pointercancel',()=>{down=false;setHov(-1)});
 cv.addEventListener('contextmenu',e=>{e.preventDefault();if(G){G.tool=null;hud();renderInsp()}});
 function tap(c){
  if(!(G.state==='build'||G.state==='wave'))return;

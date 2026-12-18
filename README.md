@@ -21,7 +21,7 @@ Switch between **Levels** and **Classic** at the top of the start screen. Classi
 
 ## How to play
 
-- Pick a tower from the bottom bar (or press 1–6), then click an empty tile. On a touchscreen, the first tap shows a preview (the tower's range and the new route) and a second tap on the same tile builds it.
+- Pick a tower from the bottom bar (or press 1–6), then click an empty tile. On a touchscreen, one tap builds it. To check first, press and hold: the tower's range and the new route show under your finger, slide to another tile if you like, and lift to build (slide off the board to cancel).
 - The dashed line is the enemies' route. Before you build, the game shows how the route would change ("Route +3"). You can't seal the route completely.
 - Kills earn energy. Tap a tower to upgrade it (up to level 3), move it, sell it or change its targeting. Anything built since the last wave refunds in full.
 - Press **Launch wave** (or Space) to start. You can call the next wave early for bonus energy.
