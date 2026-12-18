@@ -62,7 +62,7 @@ Served by GitHub Pages from `main`, root folder. A push to `main` updates the li
 
 ## Phone layout, offline and version
 
-- On iPhone in portrait the next-wave card is a full-width strip with the route length, and a tapped tower opens a bottom sheet with Upgrade, Move and Refund. Towers you can't afford show their price in red.
+- On iPhone in portrait the next-wave card is a full-width strip with the route length, and a tapped tower opens a bottom sheet with Upgrade, Move and Refund. Prices are green when you can afford the tower and grey when you can't.
 - After a wave is cleared the next one starts by itself after 8 seconds (the Launch button counts down; tap it to start sooner). The countdown holds while you're placing or moving a tower. A "Wave N" card floats over the board as each wave starts.
 - No messages pop up on the grid during play; only a refused build (not enough energy, would seal the route) shows one.
 - Once opened from GitHub Pages, the game works offline. When you're online it always loads the newest version.

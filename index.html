@@ -298,6 +298,12 @@ header{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var
 #wb.boss i{color:var(--foe)}#wb.boss{box-shadow:0 0 0 2px var(--foe),0 18px 50px -12px rgba(229,23,63,.45)}
 @keyframes wbIn{0%{opacity:0;transform:translate(-50%,-50%) scale(.7)}14%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}22%{transform:translate(-50%,-50%) scale(1)}78%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-62%) scale(.96)}}
 #go{background-image:linear-gradient(90deg,rgba(255,255,255,.22) var(--p,0%),transparent var(--p,0%))}
+:root{--cost:#0C9A60}:root[data-theme=dark]{--cost:#2BD98F}
+.tb .tc{color:var(--cost)!important;background:none;padding:0}
+.tb .tc svg path{fill:currentColor}
+.tb.no .tn{color:var(--mute)}
+.tb.no .tc{color:var(--mute)!important;background:var(--panel2)!important;border-radius:6px;padding:1px 5px;opacity:.75}
+.tb.no .tc svg{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}#wb.on{opacity:1}}
 </style>
 </head>
@@ -358,7 +364,7 @@ const themePref=()=>{const t=store.get().theme;return t==='light'||t==='dark'?t:
 function applyTheme(){const m=themePref(),dk=m==='dark'||(m==='auto'&&MQD.matches);PAL=dk?PALS.dark:PALS.light;document.documentElement.dataset.theme=dk?'dark':'light';const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=dk?'#13151E':'#FFFFFF';const b=document.getElementById('bT');if(b){b.innerHTML=dk?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6z" fill="currentColor"/></svg>';const l=dk?'Switch to light mode':'Switch to dark mode';b.setAttribute('aria-label',l);b.title=l}const o=document.getElementById('oT');if(o)o.textContent=themeLbl();if(typeof G!=='undefined'&&G&&V.cs)drawBg()}
 const themeLbl=()=>{const m=themePref();return 'Theme: '+m[0].toUpperCase()+m.slice(1)};
 function cycleTheme(){const m=themePref(),n=m==='auto'?'light':m==='light'?'dark':'auto';store.set({theme:n});applyTheme()}
-const KEY='bg27-gridlock',VER='2.3',VDATE='18 Dec 2026';
+const KEY='bg27-gridlock',VER='2.4',VDATE='18 Dec 2026';
 if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window&&!location.search.includes('nosw'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},set(o){try{localStorage.setItem(KEY,JSON.stringify(Object.assign(store.get(),o)))}catch(e){}}};
 
