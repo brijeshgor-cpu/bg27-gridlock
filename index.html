@@ -310,7 +310,7 @@ const themePref=()=>{const t=store.get().theme;return t==='light'||t==='dark'?t:
 function applyTheme(){const m=themePref(),dk=m==='dark'||(m==='auto'&&MQD.matches);PAL=dk?PALS.dark:PALS.light;document.documentElement.dataset.theme=dk?'dark':'light';const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=dk?'#13151E':'#FFFFFF';const b=document.getElementById('bT');if(b){b.innerHTML=dk?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6z" fill="currentColor"/></svg>';const l=dk?'Switch to light mode':'Switch to dark mode';b.setAttribute('aria-label',l);b.title=l}const o=document.getElementById('oT');if(o)o.textContent=themeLbl();if(typeof G!=='undefined'&&G&&V.cs)drawBg()}
 const themeLbl=()=>{const m=themePref();return 'Theme: '+m[0].toUpperCase()+m.slice(1)};
 function cycleTheme(){const m=themePref(),n=m==='auto'?'light':m==='light'?'dark':'auto';store.set({theme:n});applyTheme()}
-const KEY='bg27-gridlock',VER='1.8',VDATE='18 Dec 2026';
+const KEY='bg27-gridlock',VER='1.9',VDATE='18 Dec 2026';
 if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window&&!location.search.includes('nosw'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},set(o){try{localStorage.setItem(KEY,JSON.stringify(Object.assign(store.get(),o)))}catch(e){}}};
 
@@ -392,11 +392,11 @@ const HOME={bastion:5,disruptor:10,hive:15,breaker:20};
 function rng(seed){let a=seed|0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function mkLevel(n,land){
  const R=rng(n*7919+101),pk=a=>a[R()*a.length|0],u=(n-1)/(LMAX-1);
- const L={n,sec:Math.min(9,(n-1)/10|0),wn:Math.min(20,8+Math.floor((n-1)*12/29)),hp:.72+.55*u,bm:1,spd:1,arm:0,lives:20,e:Math.round(230-30*u),ban:null,tw:null,sm:+(1+(n-1)/33).toFixed(2)};
+ const L={n,sec:Math.min(9,(n-1)/10|0),wn:Math.min(20,8+Math.floor((n-1)*12/29)),hp:n<=60?.72+.55*u:1.048+.13*(n-60)/40,bb:n<=45?1:Math.max(.72,1-.011*(n-45)),bm:1,spd:1,arm:0,lives:20,e:Math.round(230-30*u),ban:null,tw:null,sm:+(1+(n-1)/33).toFixed(2)};
  // twist
  if(n>=4&&R()<.7){L.tw=pk(Object.keys(TWISTS).filter(k=>TWISTS[k].min<=n))}
  if(L.tw==='rich'){L.bm=1.3;L.hp*=1.1}else if(L.tw==='lean'){L.bm=.7;L.e+=80}else if(L.tw==='swift')L.spd=1.15;else if(L.tw==='plated')L.arm=2;else if(L.tw==='fragile')L.lives=12;else if(L.tw==='ban')L.ban=pk(['arc','beam','nova','stasis']);
- L.adapt=n<6?99:n>=60?Math.max(3,Math.round(L.wn*.35)):Math.max(3,Math.round(L.wn*.45));L.smart=n<20?99:Math.max(L.adapt+1,Math.round(L.wn*.7));
+ L.adapt=n<6?99:Math.max(3,Math.round(L.wn*(.45-.1*Math.min(1,Math.max(0,(n-40)/60)))));L.smart=n<20?99:Math.max(L.adapt+1,Math.round(L.wn*.7));
  if(L.tw==='cunning'){L.adapt=2;L.smart=2}
  // board (landscape frame)
  let lc=Math.min(20,14+Math.floor((n-1)/14)+(R()<.5?0:1)),lr=Math.min(12,9+Math.floor((n-1)/30)+(R()<.35?1:0));if(n===1){lc=14;lr=9}
@@ -642,7 +642,7 @@ $('bS').addEventListener('click',()=>setMute(!SND.m));
 /* ---------- simulation ---------- */
 const sc0=n=>{const k=n-1;return 1+.15*k+.012*k*k},scale=n=>sc0(n)*G.L.hp;
 function spawn(ty,w,from){
- const d=ET[ty],hp=ty==='mini'?from.mhp*.32:d.hp*(d.boss?G.L.hp*sc0(w)/sc0(HOME[ty]||w):scale(w));
+ const d=ET[ty],hp=ty==='mini'?from.mhp*.32:d.hp*(d.boss?G.L.hp*(G.L.bb||1)*sc0(w)/sc0(HOME[ty]||w):scale(w));
  const e={ty,d,w,hp,mhp:hp,spd:d.spd*G.L.spd*(d.boss?1:1+Math.min(.18,.008*(w-1))),arm:(d.arm||0)*(1+.07*(w-1))+(d.boss?0:G.L.arm),slow:0,rev:false,pt:Math.random()*3,at:0,et:0,ht:0,sh:false,ph:false,enr:false,hf:0,vx:0,vy:0,ang:0,dead:false,rem:999,
   smart:w>=ALLSMART||(w>=ADAPT&&(ty==='dart'||ty==='phase'))};
  if(from){e.x=from.x+(Math.random()-.5)*.25;e.y=from.y+(Math.random()-.5)*.25;e.cur=from.cur;e.tgt=from.tgt;e.pd=from.pd}
