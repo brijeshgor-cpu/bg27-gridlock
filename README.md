@@ -15,13 +15,30 @@ The whole game is one file, `index.html` (plain HTML, CSS and JavaScript, no bui
 - Enemy health rises with the level, new enemy types arrive in the early levels, and adaptive routing starts earlier the further you go.
 - From level 4 most levels have a twist: Rich seams, Lean supply, Overdrive, Supply cut (one tower type unavailable), Plated, Fragile core or Cunning.
 
+## Challenge mode
+
+Pick one of 10 maps and a tower limit, then hold 20 waves with every tower unlocked. Wasps (flyers) join from wave 4, Medics from wave 10 and Burrowers from wave 13, with a boss every fifth wave.
+
+| Tower limit | Score |
+|---|---|
+| 5 towers | × 3 |
+| 8 towers | × 2 |
+| 12 towers | × 1.5 |
+| 16 towers | × 1 |
+
+- Barriers don't count towards the limit; you get 10 of them.
+- Selling a tower frees its slot. Upgrades don't use slots.
+- The wave card shows towers and Barriers used; at the limit it turns red.
+- Maps: Classic, Labyrinth (spiral rings), Crossfire (four entries), Serpent (switchbacks), Hourglass (one pinch point), Archipelago (pylon islands, two entries), Fortress (walled core, two entries), Rift (diagonal ridge), Orbit (core inside a ring) and Split Stream (one long wall, two entries). Enemy health is tuned per map so they're about equally hard.
+- Your best score is kept for each map and limit, and a game in progress saves like the other modes.
+
 ## Classic mode
 
-Switch between **Levels** and **Classic** at the top of the start screen. Classic is the original game: one fixed map, 20 waves, a boss every fifth wave, and Calm / Standard / Hard (score × 0.75 / × 1 / × 1.5). There's nothing to unlock; it's about the highest score, and your best score is kept for each difficulty. Classic and Levels each keep their own saved game.
+Switch between **Levels**, **Challenge** and **Classic** at the top of the start screen. Classic is the original game: one fixed map, 20 waves, a boss every fifth wave, and Calm / Standard / Hard (score × 0.75 / × 1 / × 1.5). There's nothing to unlock; it's about the highest score, and your best score is kept for each difficulty. Classic and Levels each keep their own saved game.
 
 ## How to play
 
-- Pick a tower from the bottom bar (or press 1–6), then click an empty tile. On a touchscreen, one tap builds it. To check first, press and hold: the tower's range and the new route show under your finger, slide to another tile if you like, and lift to build (slide off the board to cancel).
+- Pick a tower from the bottom bar (or press 1–9), then click an empty tile. On a touchscreen, one tap builds it. To check first, press and hold: the tower's range and the new route show under your finger, slide to another tile if you like, and lift to build (slide off the board to cancel).
 - The dashed line is the enemies' route. Before you build, the game shows how the route would change ("Route +3"). You can't seal the route completely.
 - Kills earn energy. Tap a tower to upgrade it (up to level 3), move it or sell it. Every tower fires at the enemy furthest along the route. Anything built since the last wave refunds in full.
 - Press **Launch wave** (or Space) to start. You can call the next wave early for bonus energy.
@@ -30,7 +47,7 @@ Switch between **Levels** and **Classic** at the top of the start screen. Classi
 
 On iPhone or iPad, open the link in Safari and choose Share → Add to Home Screen to play it full screen like an app. It works in portrait and landscape; if you rotate mid-game, the board turns to fit.
 
-Keys: 1–6 towers, Space launch, U upgrade, M move, Del sell, Esc cancel, P pause, F speed.
+Keys: 1–9 towers, Space launch, U upgrade, M move, Del sell, Esc cancel, P pause, F speed.
 
 ## Towers
 
@@ -41,7 +58,16 @@ Keys: 1–6 towers, Space launch, U upgrade, M move, Del sell, Esc cancel, P pau
 | Beam | 120 | Continuous beam that ramps to 3× damage, ignores armour |
 | Nova | 140 | Splash shells for groups |
 | Stasis | 80 | Slows units and reveals phased Phantoms |
+| Rocket | 110 | Homing rockets; full damage to flyers, half to ground units (from level 8) |
+| Rail | 160 | Long-range slug that pierces every ground unit in its line (from level 20) |
+| Relay | 100 | No attack; boosts towers on the 8 tiles around it (from level 35) |
 | Barrier | 12 | Blocks a tile to lengthen the route |
+
+Flyers (Wasps) ignore your maze and fly straight to the core. Rockets hit them in full, Pulse and Arc for half, and other towers can't hit them.
+
+## Enemies
+
+Drone, Dart (fast), Bulwark (armoured), Swarm, Splitter (breaks into Shards), Phantom (phases out of sight), and from v3.0: **Wasp** (flyer, from level 8), **Medic** (heals units near it, from level 20) and **Burrower** (tunnels where nothing can hit it, from level 35). Bosses are listed under How to play.
 
 ## Score
 
@@ -67,4 +93,5 @@ Served by GitHub Pages from `main`, root folder. A push to `main` updates the li
 - No messages pop up on the grid during play; only a refused build (not enough energy, would seal the route) shows one.
 - Once opened from GitHub Pages, the game works offline. When you're online it always loads the newest version.
 - The version number is at the bottom of the main menu.
+- Towers and enemies have dark outlines and less glow, and the board draws at full Retina resolution (3× on iPhone) so pieces stay sharp.
 - The sun/moon button in the top bar switches between light and dark mode; the menu's Theme button also offers Auto.
