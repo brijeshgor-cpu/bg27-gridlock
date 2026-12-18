@@ -130,6 +130,7 @@ header{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var
 .res b{display:block;font:600 24px 'Space Grotesk',sans-serif}
 .res span{font-size:13px;color:var(--mute)}
 .card.wide{width:min(560px,100%)}
+.seg.mode{margin:-6px 0 14px;display:flex}.seg.mode button{flex:1}
 .lvh{display:flex;align-items:center;gap:12px;margin-bottom:4px}.lvh h2{margin:0}.lvh span{color:var(--mute);font-size:14px}.lvh b{color:var(--ink)}.lvh .x{margin-left:auto;border:0;background:none;font-size:24px;color:var(--mute)}
 .card h3{margin:18px 0 8px;font:600 14px 'Space Grotesk',sans-serif;letter-spacing:.02em}
 .lvg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
@@ -308,6 +309,33 @@ let W=[],WN=0,ADAPT=99,ALLSMART=99;
 const isBoss=n=>n>=1&&n<=WN&&W[n-1].some(g=>ET[g[0]].boss);
 const bossOf=n=>{const g=n>=1&&n<=WN&&W[n-1].find(g=>ET[g[0]].boss);return g?ET[g[0]]:null};
 const wsum=n=>W[n-1].filter(g=>!ET[g[0]].boss).map(([t,c])=>c+' '+ET[t].n+(c>1?'s':'')).join(' · ');
+const CW=[
+ [['drone',8,1]],
+ [['drone',10,.85],['dart',4,.7]],
+ [['drone',10,.8],['swarm',10,.35]],
+ [['brute',3,2],['drone',10,.7]],
+ [['drone',8,.8],['bastion',1,0]],
+ [['dart',12,.55],['drone',10,.7]],
+ [['split',6,1.4],['swarm',16,.3]],
+ [['phase',8,1],['drone',12,.6]],
+ [['brute',6,1.6],['dart',12,.5]],
+ [['swarm',22,.28],['disruptor',1,0]],
+ [['split',10,1.1],['phase',10,.8]],
+ [['brute',10,1.3],['swarm',22,.26]],
+ [['dart',22,.4],['phase',12,.7]],
+ [['split',12,1],['brute',8,1.4],['drone',16,.5]],
+ [['phase',10,.8],['hive',1,0]],
+ [['brute',14,1.1],['dart',20,.38]],
+ [['swarm',40,.2],['split',12,.9]],
+ [['phase',18,.6],['brute',12,1]],
+ [['drone',20,.4],['brute',12,.9],['phase',14,.6],['split',10,.8]],
+ [['brute',8,1.2],['phase',10,.7],['breaker',1,0]]
+];
+const DIFF={calm:{n:'Calm',hp:.78,e:260,sm:.75},std:{n:'Standard',hp:1,e:220,sm:1},hard:{n:'Hard',hp:1.3,e:200,sm:1.5}};
+function mkClassic(d,land){const D=DIFF[d]||DIFF.std,cols=land?18:11,rows=land?11:17,mr=rows>>1,mc=cols>>1;
+ return{n:0,cls:d,sec:0,wn:CW.length,W:CW,hp:D.hp,bm:1,spd:1,arm:0,lives:20,e:D.e,ban:null,tw:null,sm:D.sm,adapt:8,smart:13,cols,rows,lay:'classic',rock:{style:'classic'},
+  en:[land?mr*cols:mc],ex:land?mr*cols+cols-1:(rows-1)*cols+mc,bosses:['Bastion','Disruptor','Hive','Core Breaker'],newU:[]}}
+const isCls=()=>G&&G.L.cls;
 const LMAX=100;
 const SECT=[['Outskirts','#3EE6C8'],['Relay','#5AA9FF'],['Foundry','#FFB057'],['Lattice','#B59CFF'],['Static','#8FE3FF'],['Undertow','#4FD1A5'],['Spire','#FF8FB8'],['Nullfield','#A9BCD0'],['Crucible','#FF7A45'],['Core','#FFC857']];
 const LAYD={straight:'Straight run from edge to edge.',offset:'Entry and core sit off-centre.',side:'The core is on a side edge.',center:'The core sits inside the grid.',twin:'Two entries feed one core.',pincer:'Enemies come from both sides at once.'};
@@ -382,7 +410,7 @@ const hyp=Math.hypot;
 /* ---------- game setup ---------- */
 function newGame(d,s,menu){
  const r=stage.getBoundingClientRect();
- const land=s?s.cols>s.rows:(r.width>=r.height*.95),L=mkLevel(d,land);
+ const land=s?s.cols>s.rows:(r.width>=r.height*.95),L=typeof d==='string'?mkClassic(d,land):mkLevel(d,land);
  const cols=L.cols,rows=L.rows,N=cols*rows;
  W=L.W;WN=L.wn;ADAPT=L.adapt;ALLSMART=L.smart;
  G={d,L,cols,rows,N,land,grid:new Uint8Array(N),tmap:new Array(N).fill(null),towers:[],enemies:[],shots:[],fx:[],queue:[],t:0,wave:0,paid:0,state:menu?'menu':'build',lives:L.lives,ml:L.lives,energy:L.e,kills:0,killV:0,early:0,earned:0,leaks:0,tool:null,sel:null,hov:-1,pin:-1,pv:null,pvk:'',ver:0,coreHit:0,shake:0,speed:1,paused:false,spi:0};
@@ -393,11 +421,19 @@ function newGame(d,s,menu){
  if(s){Object.assign(G,{wave:s.wave,paid:s.wave,lives:s.lives,energy:s.energy,kills:s.kills||0,killV:s.killV||0,early:s.early||0,earned:s.earned||0,leaks:s.leaks||0});for(const[t,c,l,inv,m]of s.towers){if(!TT[t]||G.grid[c])continue;const tw=mk(t,c);tw.lvl=l;tw.inv=inv;tw.mode=m||'first';tw.fresh=-1}}
  fields();layout();if(!menu)snap();
  setSpeed(1);$('pz').hidden=true;renderInsp();hud(true);
- $('bL').textContent='Level '+d+' · '+SECT[L.sec][0];
+ $('bL').textContent=L.cls?'Classic · '+DIFF[L.cls].n:'Level '+d+' · '+SECT[L.sec][0];
  for(const k of ORDER){const b=$('tb-'+k);b.classList.toggle('ban',L.ban===k);b.disabled=L.ban===k}
 }
 function rocks(){
- const RK=G.L.rock,rnd=rng(RK.seed+G.cols*131),cs=G.cols;
+ const RK=G.L.rock;
+ if(RK.style==='classic'){let a=2727+G.cols*31;const rnd=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  const ex=G.ex%G.cols,ey=G.ex/G.cols|0,nx=G.en%G.cols,ny=G.en/G.cols|0;const want=Math.round(G.N*.075);let n=0,g=0;
+  while(n<want&&g++<600){const i=rnd()*G.N|0,x=i%G.cols,y=i/G.cols|0;
+   if(G.grid[i]||Math.abs(x-ex)+Math.abs(y-ey)<3||Math.abs(x-nx)+Math.abs(y-ny)<3)continue;
+   if(NB[i].some(j=>G.grid[j]))continue;
+   G.grid[i]=1;if(bfs(-1,-1)[G.en]===Infinity){G.grid[i]=0;continue}n++}
+  return}
+ const rnd=rng(RK.seed+G.cols*131),cs=G.cols;
  const far=i=>{const x=i%cs,y=i/cs|0;for(const c of[G.ex,...G.ens.map(e=>e.c)]){if(Math.abs(x-c%cs)+Math.abs(y-(c/cs|0))<3)return false}return true};
  const ok=()=>{const F=bfs(-1,-1);return G.ens.every(e=>F[e.c]!==Infinity)};
  const want=Math.round(G.N*(RK.style==='sparse'?.03:RK.d));let n=0,g=0;
@@ -483,7 +519,7 @@ function clearWave(){
  if(G.wave>=WN){end(true);return}
  sfx('clear');G.state='build';snap();toast('Wave '+G.wave+' cleared · +'+bonus(G.wave)+' energy');renderInsp();hud(true);
 }
-function snap(){G.snap={v:2,d:G.d,cols:G.cols,rows:G.rows,wave:G.wave,lives:G.lives,energy:Math.floor(G.energy),kills:G.kills,killV:G.killV,early:G.early,earned:Math.floor(G.earned),leaks:G.leaks,towers:G.towers.map(t=>[t.t,t.c,t.lvl,t.inv,t.mode])};store.set({save:G.snap,diff:G.d})}
+function snap(){G.snap={v:2,d:G.d,cols:G.cols,rows:G.rows,wave:G.wave,lives:G.lives,energy:Math.floor(G.energy),kills:G.kills,killV:G.killV,early:G.early,earned:Math.floor(G.earned),leaks:G.leaks,towers:G.towers.map(t=>[t.t,t.c,t.lvl,t.inv,t.mode])};store.set(G.L.cls?{csave:G.snap}:{save:G.snap})}
 function score(win,held){
  const parts=[['Waves held',held+' of '+WN,50*held*(held+1)],['Enemies',G.kills+' kills',G.killV*2],['Core left',G.lives+' of '+G.ml,Math.round(G.lives*250*20/G.ml)],['Early calls',G.early+' wave'+(G.early===1?'':'s'),G.early*150]];
  if(win)parts.push(['Victory','',5000]);
@@ -492,6 +528,8 @@ function score(win,held){
 const starsOf=g=>g.lives>=g.ml*.9?3:g.lives>=g.ml*.5?2:1;
 function end(win){
  G.state=win?'won':'over';G.tool=null;G.sel=null;renderInsp();
+ if(G.L.cls){const k=G.L.cls,C=Object.assign({best:{},score:{}},store.get().cls),held=win?WN:G.wave-1,sc=score(win,held),pb=C.score[k]||0;
+  if(held>(C.best[k]||0))C.best[k]=held;if(sc.total>pb)C.score[k]=sc.total;store.set({cls:C,csave:null});sfx(win?'win':'lose');showClassicEnd(win,held,sc,pb);hud(true);return}
  const P=prog(),n=G.d,held=win?WN:G.wave-1,sc=score(win,held),pb=P.b[n]||0,ps=P.s[n]||0,stars=win?starsOf(G):0;
  if(sc.total>pb)P.b[n]=sc.total;if(stars>ps)P.s[n]=stars;if(win)P.u=Math.min(LMAX,Math.max(P.u,n+1));
  store.set({prog:P,save:null});
@@ -915,8 +953,8 @@ function hud(){
  set('goT',a);set('goS',b);go.disabled=dis;go.classList.toggle('boss',boss&&!dis);
  // wave card
  let wc='';
- if(G.state==='build'||G.state==='menu'){const bo=bossOf(nw);wc=nw>WN?'':`<span class="lv">L${G.d}</span><b>Next: wave ${nw}</b><span>${wsum(nw)}</span>`+(bo?`<span class="chip">Boss: ${bo.n} · ${bo.d}</span>`:'')+(nw===ADAPT?'<span class="chip">New: Darts and Phantoms route around your coverage</span>':nw===ALLSMART?'<span class="chip">New: every unit routes around your coverage</span>':'')}
- else if(G.state==='wave'){const left=G.enemies.length+G.queue.length,bo=G.enemies.find(e=>e.d.boss);wc=`<span class="lv">L${G.d}</span><b>Wave ${G.wave}</b><span>${left} hostile${left===1?'':'s'} left</span>`+(bo?`<span class="boss">${bo.d.n}</span><span class="bar"><u style="width:${Math.max(0,bo.hp/bo.mhp*100).toFixed(1)}%"></u></span>`:'')+(G.wave>=ADAPT?`<span class="ad">${G.wave>=ALLSMART?'All units':'Darts, Phantoms'} adaptive</span>`:'')}
+ if(G.state==='build'||G.state==='menu'){const bo=bossOf(nw);wc=nw>WN?'':`<span class="lv">${G.L.cls?'Classic':'L'+G.d}</span><b>Next: wave ${nw}</b><span>${wsum(nw)}</span>`+(bo?`<span class="chip">Boss: ${bo.n} · ${bo.d}</span>`:'')+(nw===ADAPT?'<span class="chip">New: Darts and Phantoms route around your coverage</span>':nw===ALLSMART?'<span class="chip">New: every unit routes around your coverage</span>':'')}
+ else if(G.state==='wave'){const left=G.enemies.length+G.queue.length,bo=G.enemies.find(e=>e.d.boss);wc=`<span class="lv">${G.L.cls?'Classic':'L'+G.d}</span><b>Wave ${G.wave}</b><span>${left} hostile${left===1?'':'s'} left</span>`+(bo?`<span class="boss">${bo.d.n}</span><span class="bar"><u style="width:${Math.max(0,bo.hp/bo.mhp*100).toFixed(1)}%"></u></span>`:'')+(G.wave>=ADAPT?`<span class="ad">${G.wave>=ALLSMART?'All units':'Darts, Phantoms'} adaptive</span>`:'')}
  if(wc!==wck){wck=wc;$('wc').innerHTML=wc;$('wc').hidden=!wc}
  if(G.sel)renderInsp(true);
 }
@@ -959,7 +997,8 @@ function showLevel(n){
  if(!G||G.state!=='menu'||G.d!==n)newGame(n,null,true);
  const L=G.L,tw=L.tw?TWISTS[L.tw]:null,cont=sv&&sv.v===2&&sv.d===n,first=n===1&&!P.s[1];
  const twd=tw?(L.tw==='ban'?TT[L.ban].n+' towers are unavailable.':tw.d):'';
- ovc.innerHTML=`${MARK}<p class="k" style="color:${SECT[L.sec][1]}">Sector ${L.sec+1} · ${SECT[L.sec][0]}</p><h1>Level ${n}</h1>
+ store.set({mode:'lv'});
+ ovc.innerHTML=`${modeSeg('lv')}${MARK}<p class="k" style="color:${SECT[L.sec][1]}">Sector ${L.sec+1} · ${SECT[L.sec][0]}</p><h1>Level ${n}</h1>
  <p>${LAYD[L.lay]} ${L.wn} waves on ${ROCKD[L.rock.style]}.</p>
  <div class="lvi"><span><small>Bosses</small>${L.bosses.join(', ')}</span>${L.newU.length?`<span><small>New enemy</small>${L.newU.join(', ')}</span>`:''}${tw?`<span class="tw2"><small>Twist · ${tw.n}</small>${twd}</span>`:''}<span><small>Best</small>${P.s[n]?starRow(P.s[n])+' '+(P.b[n]||0).toLocaleString('en-GB'):'Not cleared yet'}</span></div>
  ${first?`<ul class="how">
@@ -972,7 +1011,28 @@ function showLevel(n){
  <p class="sml">Keys: 1–6 towers, Space launch, U upgrade, M move, Del sell, Esc cancel, P pause.</p>`;
  ov.hidden=false;
 }
-const showStart=()=>{const sv=store.get().save;showLevel(sv&&sv.v===2?sv.d:prog().u)};
+const modeSeg=m=>`<div class="seg mode" role="group" aria-label="Mode"><button id="mL" class="${m==='lv'?'on':''}">Levels</button><button id="mC" class="${m==='cls'?'on':''}">Classic</button></div>`;
+const showStart=()=>{const st=store.get(),sv=st.save;if(st.mode==='cls')showClassic();else showLevel(sv&&sv.v===2&&typeof sv.d==='number'?sv.d:prog().u)};
+let menuDiff=store.get().diff||'std';
+function showClassic(){
+ store.set({mode:'cls'});const st=store.get(),sv=st.csave,C=Object.assign({best:{},score:{}},st.cls),cont=sv&&sv.v===2&&sv.d===menuDiff;
+ if(!G||G.state!=='menu'||G.d!==menuDiff)newGame(menuDiff,null,true);
+ ovc.innerHTML=`${modeSeg('cls')}${MARK}<p class="k">Classic</p><h1>GridLock</h1><p>The original game: one map, ${CW.length} waves, a boss every fifth wave. Play for the highest score.</p>
+ <div class="seg" id="dseg" role="group" aria-label="Difficulty">${Object.entries(DIFF).map(([k,v])=>`<button data-d="${k}" class="${menuDiff===k?'on':''}">${v.n}</button>`).join('')}</div>
+ <div class="lvi"><span><small>Best on ${DIFF[menuDiff].n}</small>${C.score[menuDiff]?C.score[menuDiff].toLocaleString('en-GB')+' points · '+C.best[menuDiff]+' waves held':'No score yet'}</span><span><small>Score multiplier</small>× ${DIFF[menuDiff].sm}</span></div>
+ <div class="btns">${cont?`<button id="oC" class="pri">Continue · wave ${sv.wave+1}</button><button id="oN">New game</button>`:`<button id="oN" class="pri">Start</button>`}</div>
+ <div class="btns" style="margin-top:8px"><button id="oS">${SND.m?'Sound: off':'Sound: on'}</button></div>
+ <p class="sml">Keys: 1–6 towers, Space launch, U upgrade, M move, Del sell, Esc cancel, P pause.</p>`;
+ ov.hidden=false;
+}
+function showClassicEnd(win,held,sc,pb){
+ const nb=sc.total>pb,f=n=>n.toLocaleString('en-GB'),D=DIFF[G.L.cls].n;
+ ovc.innerHTML=`${MARK}<p class="k">Classic · ${D}</p><h2>${win?'Grid secured':'Core breached'}</h2><p>${win?'All '+WN+' waves held, the Core Breaker included.':'The core fell during wave '+G.wave+'.'}</p>
+ <div class="sc"><b>${f(sc.total)}</b><span>${nb?(pb?'New best score · previous '+f(pb):'First score on '+D):'Best on '+D+': '+f(pb)}</span></div>
+ <div class="brk">${sc.parts.map(([l,d,v])=>`<span>${l}</span><small>${d}</small><em>${f(v)}</em>`).join('')}<span>Difficulty</span><small>${D}</small><em>× ${sc.m}</em></div>
+ <div class="btns"><button id="oX" class="pri">Play again</button><button id="oQ">Menu</button></div>`;
+ ov.hidden=false;
+}
 function showLevels(){
  const P=prog(),tot=Object.values(P.s).reduce((a,b)=>a+b,0);
  let h=`<div class="lvh"><h2>Levels</h2><span><b>${tot}</b> / ${LMAX*3} ★</span><button class="x" id="oB" aria-label="Back">×</button></div>`;
@@ -983,7 +1043,7 @@ function showLevels(){
  const c=ovc.querySelector('.lt.cur')||ovc.querySelector(`[data-l="${P.u}"]`);if(c)c.scrollIntoView({block:'center'});
 }
 function showMenu(){
- ovc.innerHTML=`${MARK}<h2>Paused</h2><p>Level ${G.d}, wave ${G.wave} of ${WN}. Your progress is saved at the start of each wave.</p><div class="btns"><button id="oR" class="pri">Resume</button><button id="oX">Restart</button><button id="oQ">Levels</button></div><div class="btns" style="margin-top:8px"><button id="oS">${SND.m?'Sound: off':'Sound: on'}</button></div>`;
+ ovc.innerHTML=`${MARK}<h2>Paused</h2><p>${G.L.cls?'Classic, '+DIFF[G.L.cls].n:'Level '+G.d}, wave ${G.wave} of ${WN}. Your progress is saved at the start of each wave.</p><div class="btns"><button id="oR" class="pri">Resume</button><button id="oX">Restart</button><button id="oQ">${G.L.cls?'Menu':'Levels'}</button></div><div class="btns" style="margin-top:8px"><button id="oS">${SND.m?'Sound: off':'Sound: on'}</button></div>`;
  ov.hidden=false;
 }
 function showEnd(win,held,sc,pb,stars,ps){
@@ -997,13 +1057,17 @@ function showEnd(win,held,sc,pb,stars,ps){
 }
 ovc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ovc.classList.remove('wide');
  if(b.dataset.l){showLevel(+b.dataset.l);return}
- if(b.id==='oN'){store.set({save:null});ov.hidden=true;newGame(menuLv)}
- else if(b.id==='oC'){const sv=store.get().save;ov.hidden=true;newGame(sv.d,sv)}
+ if(b.dataset.d){menuDiff=b.dataset.d;store.set({diff:menuDiff});showClassic();return}
+ if(b.id==='mL'){showLevel(prog().u);return}
+ if(b.id==='mC'){showClassic();return}
+ if(b.id==='oN'){const c=store.get().mode==='cls';store.set(c?{csave:null}:{save:null});ov.hidden=true;newGame(c?menuDiff:menuLv)}
+ else if(b.id==='oC'){const st=store.get(),sv=st.mode==='cls'?st.csave:st.save;ov.hidden=true;newGame(sv.d,sv)}
  else if(b.id==='oR'){ov.hidden=true;G.paused=false;$('pz').hidden=true}
- else if(b.id==='oX'){const d=G.d;store.set({save:null});ov.hidden=true;newGame(d)}
+ else if(b.id==='oX'){const d=G.d;store.set(G.L.cls?{csave:null}:{save:null});ov.hidden=true;newGame(d)}
  else if(b.id==='oNx'){const d=G.d+1;ov.hidden=true;newGame(d)}
+ else if(b.id==='oQ'&&G&&G.L.cls){G=null;showClassic()}
  else if(b.id==='oQ'||b.id==='oL'){if(G&&G.state!=='menu'&&b.id==='oQ')G.paused=true;showLevels()}
- else if(b.id==='oB'){if(G&&(G.state==='build'||G.state==='wave'))showMenu();else showLevel(menuLv||prog().u)}
+ else if(b.id==='oB'){if(G&&!G.L.cls&&(G.state==='build'||G.state==='wave'))showMenu();else showLevel(menuLv||prog().u)}
  else if(b.id==='oS'){setMute(!SND.m);b.textContent=SND.m?'Sound: off':'Sound: on'}
 });
 

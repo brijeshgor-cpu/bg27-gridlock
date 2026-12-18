@@ -15,6 +15,10 @@ The whole game is one file, `index.html` (plain HTML, CSS and JavaScript, no bui
 - Enemy health rises with the level, new enemy types arrive in the early levels, and adaptive routing starts earlier the further you go.
 - From level 4 most levels have a twist: Rich seams, Lean supply, Overdrive, Supply cut (one tower type unavailable), Plated, Fragile core or Cunning.
 
+## Classic mode
+
+Switch between **Levels** and **Classic** at the top of the start screen. Classic is the original game: one fixed map, 20 waves, a boss every fifth wave, and Calm / Standard / Hard (score × 0.75 / × 1 / × 1.5). There's nothing to unlock; it's about the highest score, and your best score is kept for each difficulty. Classic and Levels each keep their own saved game.
+
 ## How to play
 
 - Pick a tower from the bottom bar (or press 1–6), then click an empty tile. On a touchscreen, the first tap shows a preview (the tower's range and the new route) and a second tap on the same tile builds it.
