@@ -63,6 +63,13 @@ header{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var
 #undo{position:absolute;right:14px;top:10px;display:flex;align-items:center;gap:6px;min-height:38px;padding:0 16px 0 12px;border-radius:999px;background:var(--toast);color:var(--toastfg);border:0;font-weight:600;font-size:14px;box-shadow:var(--shadow);white-space:nowrap}
 #undo svg{width:18px;height:18px}
 #undo[hidden]{display:none}
+#coach{position:fixed;z-index:4;left:12px;top:12px;max-width:min(300px,calc(100vw - 24px));padding:12px 14px 10px;border-radius:14px;background:var(--hot);color:#fff;font-size:14px;font-weight:600;line-height:1.35;box-shadow:0 12px 30px -10px rgba(255,46,147,.7);pointer-events:none;transition:left .25s,top .25s}
+#coach[hidden]{display:none}
+#coach b{display:block;font:700 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;opacity:.8;margin-bottom:2px}
+#coachX{pointer-events:auto;display:block;margin-top:6px;min-height:30px;padding:0;border:0;background:none;color:rgba(255,255,255,.85);font-size:13px;font-weight:600;text-decoration:underline}
+.coach-hi{animation:chi 1.2s ease-in-out infinite;position:relative;z-index:1}
+@media(max-height:520px) and (orientation:landscape){#coach{max-width:250px;font-size:13px;padding:9px 11px 7px}#coachX{min-height:26px;margin-top:3px}}
+@keyframes chi{50%{box-shadow:0 0 0 4px var(--hot),0 0 22px 2px var(--hot)}}
 #wc.u{max-width:calc(100% - 170px);flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
 @media(max-width:640px){#undo{right:10px;padding:0 12px 0 10px}#wc.u{max-width:calc(100% - 150px)}}
 @media(max-height:520px) and (orientation:landscape){#undo{top:6px;right:8px;min-height:32px}}
@@ -280,6 +287,7 @@ header{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var
   <button id="go"><b id="goT">Launch wave 1</b><small id="goS">8 Drones</small></button>
  </nav>
 </div>
+<div id="coach" hidden><span id="coachT"></span><button id="coachX">Skip tutorial</button></div>
 <div class="ov" id="ov"><div class="card" id="ovc"></div></div>
 
 <script>
@@ -302,7 +310,7 @@ const themePref=()=>{const t=store.get().theme;return t==='light'||t==='dark'?t:
 function applyTheme(){const m=themePref(),dk=m==='dark'||(m==='auto'&&MQD.matches);PAL=dk?PALS.dark:PALS.light;document.documentElement.dataset.theme=dk?'dark':'light';const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=dk?'#13151E':'#FFFFFF';const b=document.getElementById('bT');if(b){b.innerHTML=dk?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6z" fill="currentColor"/></svg>';const l=dk?'Switch to light mode':'Switch to dark mode';b.setAttribute('aria-label',l);b.title=l}const o=document.getElementById('oT');if(o)o.textContent=themeLbl();if(typeof G!=='undefined'&&G&&V.cs)drawBg()}
 const themeLbl=()=>{const m=themePref();return 'Theme: '+m[0].toUpperCase()+m.slice(1)};
 function cycleTheme(){const m=themePref(),n=m==='auto'?'light':m==='light'?'dark':'auto';store.set({theme:n});applyTheme()}
-const KEY='bg27-gridlock',VER='1.7',VDATE='18 Dec 2026';
+const KEY='bg27-gridlock',VER='1.8',VDATE='18 Dec 2026';
 if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window&&!location.search.includes('nosw'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},set(o){try{localStorage.setItem(KEY,JSON.stringify(Object.assign(store.get(),o)))}catch(e){}}};
 
@@ -450,7 +458,7 @@ function newGame(d,s,menu){
  rocks();
  if(s){Object.assign(G,{wave:s.wave,paid:s.wave,lives:s.lives,energy:s.energy,kills:s.kills||0,killV:s.killV||0,early:s.early||0,earned:s.earned||0,leaks:s.leaks||0});for(const[t,c,l,inv,m]of s.towers){if(!TT[t]||G.grid[c])continue;const tw=mk(t,c);tw.lvl=l;tw.inv=inv;tw.mode=m||'first';tw.fresh=-1}}
  fields();layout();if(!menu)snap();
- setSpeed(1);$('pz').hidden=true;renderInsp();hud(true);
+ tutStart();setSpeed(1);$('pz').hidden=true;renderInsp();hud(true);
  $('bL').textContent=L.cls?'Classic · '+DIFF[L.cls].n:'Level '+d+' · '+SECT[L.sec][0];
  for(const k of ORDER){const b=$('tb-'+k);b.classList.toggle('ban',L.ban===k);b.disabled=L.ban===k}
 }
@@ -513,6 +521,34 @@ function build(ty,c){
 }
 function canUndo(){const u=G&&G.undo;return!!(u&&A<u.until&&G.tmap[u.c]===u.t&&(G.state==='build'||G.state==='wave'))}
 function undo(){if(!canUndo())return;const t=G.undo.t;G.undo=null;sfx('sell');G.energy+=t.inv;G.towers.splice(G.towers.indexOf(t),1);G.tmap[t.c]=null;G.grid[t.c]=0;if(G.sel===t)G.sel=null;G.pvk='';fields();renderInsp();toast(TT[t.t].n+' removed · '+t.inv+' energy back');hud(true)}
+/* level 1 tutorial */
+let TUT=null,tutEl=null;
+function tutStart(){TUT=G&&G.d===1&&!G.L.cls&&!store.get().tut&&G.towers.length===0&&G.wave===0?{s:0,c:-1}:null}
+function tutDone(){TUT=null;store.set({tut:1});tutUpd()}
+function tutCell(){const r=G.route,set=new Set(G.routes.flat());for(const f of[.45,.35,.55,.3,.6]){const c=r[Math.floor(r.length*f)];if(c!=null&&c!==G.ex&&!G.ens.some(e=>e.c===c)&&!G.tmap[c]){const q=canBuild(c,-1);if(!q.why)return c}}
+ for(const f of[.45,.35,.55,.25,.65,.15,.75]){const rc=r[Math.floor(r.length*f)];if(rc==null)continue;for(const d of[-G.cols,G.cols,-1,1]){const c=rc+d;if(c<0||c>=G.N||Math.abs((c%G.cols)-(rc%G.cols))>1||G.grid[c]||G.tmap[c]||set.has(c)||c===G.ex)continue;if(!canBuild(c,-1).why)return c}}return -1}
+function tutUpd(){
+ const el=$('coach');if(tutEl){tutEl.classList.remove('coach-hi');tutEl=null}
+ if(!TUT||!G||!ov.hidden||G.paused||!(G.state==='build'||G.state==='wave')){el.hidden=true;return}
+ const T=TUT,n=G.towers.length;
+ if(T.s===0&&G.tool&&G.tool!=='move')T.s=1;
+ if(T.s<=2&&n>=1&&T.s<2)T.s=2;
+ if(T.s===2&&n>=2)T.s=3;
+ if(T.s===3&&G.state==='wave')T.s=4;
+ if(T.s===4&&G.state==='build'&&G.wave>=1){tutDone();return}
+ if((T.s===1||T.s===2)&&!G.tool)T.s=0;
+ if(T.s===1||T.s===2){if(T.c<0||G.tmap[T.c]||canBuild(T.c,-1).why)T.c=tutCell()}else T.c=-1;
+ const txt=[['Step 1 of 4','Pick the Pulse tower from the bar.'],['Step 2 of 4','Tap the glowing tile to build. Enemies will walk around the tower, so their route gets longer.'],['Step 3 of 4','Build one more on the glowing tile, or anywhere near the route.'],['Step 4 of 4','Launch wave 1. Each kill earns energy for more towers.'],['Tip','Tap any tower to upgrade, move or sell it. Clear the wave to finish the tutorial.']][T.s];
+ $('coachT').innerHTML='<b>'+txt[0]+'</b>'+txt[1];el.hidden=false;
+ let tr=null;
+ if(T.s===0){tutEl=$('tb-pulse')}else if(T.s===3){tutEl=$('go')}
+ if(tutEl){tutEl.classList.add('coach-hi');tr=tutEl.getBoundingClientRect()}
+ else if(T.c>=0){const[x,y]=cxy(T.c),[sx,sy]=scr(X(x),Y(y)),r=cv.getBoundingClientRect(),h=V.cs*.6;tr={left:r.left+sx-h,right:r.left+sx+h,top:r.top+sy-h,bottom:r.top+sy+h}}
+ const w=el.offsetWidth,h=el.offsetHeight,W=innerWidth,H=innerHeight;let L,Tp;
+ if(tr){L=Math.min(W-w-12,Math.max(12,(tr.left+tr.right)/2-w/2));Tp=tr.top-h-12;if(Tp<60)Tp=tr.bottom+12;if(Tp+h>H-8)Tp=Math.max(8,tr.top-h-12)}
+ else{L=(W-w)/2;Tp=Math.max(60,stage.getBoundingClientRect().top+56)}
+ el.style.left=Math.round(L)+'px';el.style.top=Math.round(Tp)+'px';
+}
 function select(t){G.pin=-1;G.sel=t;G.tool=null;G.pvk='';renderInsp();hud(true)}
 const isFresh=t=>t.fresh===G.wave&&G.state==='build';
 const refund=t=>isFresh(t)?t.inv:Math.round(t.inv*.7);
@@ -931,6 +967,7 @@ function draw(){
   else{cx.fillStyle=PAL.bad;rr(cx,X(x)-s/2+2,Y(y)-s/2+2,s-4,s-4,s*.16);cx.fill();cx.strokeStyle=FOE;cx.lineWidth=1.5;cx.stroke();
    if(pv.why==='block'||pv.why==='unit')pill(X(x),Y(y)-s*.8,pv.why==='block'?'Seals the route':'Unit on tile',FOE)}}
  else if(G.tool==='move'&&G.sel){const t=G.sel;cx.setLineDash([4,4]);cx.strokeStyle=TT[t.t].col;cx.lineWidth=1.5;rr(cx,X(t.x)-s/2+2,Y(t.y)-s/2+2,s-4,s-4,s*.16);cx.stroke();cx.setLineDash([])}
+ if(TUT&&TUT.c>=0&&!G.tmap[TUT.c]){const[x,y]=cxy(TUT.c),p=RM?.5:(Math.sin(A*5)+1)/2;cx.save();cx.strokeStyle='#FF2E93';cx.lineWidth=2.5;cx.globalAlpha=.55+.45*p;rr(cx,X(x)-s/2+2,Y(y)-s/2+2,s-4,s-4,s*.2);cx.stroke();cx.fillStyle='#FF2E93';cx.globalAlpha=.1+.12*p;cx.fill();cx.restore()}
  for(const e of G.enemies)drawEnemy(e);
  add(()=>{
   for(const t of G.towers)if(t.t==='beam'&&t.tg&&!t.tg.dead&&t.off<=0){const e=t.tg,x0=X(t.x)+Math.cos(t.ang)*s*.1,y0=Y(t.y)-s*.05+Math.sin(t.ang)*s*.1,x1=X(e.x),y1=Y(e.y),hh=t.heat||0;cx.lineCap='round';
@@ -965,7 +1002,7 @@ function icon(k){const c=TT[k].col,B=TT[k].lt||BODY,S=TT[k].dk||BODY2;const m={
  return `<svg viewBox="0 0 24 24" aria-hidden="true">${m[k]}</svg>`}
 $('tw').innerHTML=ORDER.map((k,i)=>`<button class="tb" id="tb-${k}" data-t="${k}" style="--c:${TT[k].col}" aria-label="${TT[k].n}, ${TT[k].cost} energy"><kbd>${i+1}</kbd>${icon(k)}<span class="tn">${TT[k].n}</span><span class="tc">${BOLT}${TT[k].cost}</span></button>`).join('');
 $('tw').addEventListener('click',e=>{const b=e.target.closest('.tb');if(b)setTool(b.dataset.t)});
-$('go').addEventListener('click',launch);$('undo').addEventListener('click',undo);
+$('go').addEventListener('click',launch);$('coachX').addEventListener('click',tutDone);$('undo').addEventListener('click',undo);
 function setSpeed(n){if(G)G.speed=n;for(const b of $('spd').children)b.classList.toggle('on',+b.dataset.s===n)}
 $('spd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.s;setSpeed(b.classList.contains('on')&&innerWidth<=640?n%3+1:n)});
 function togglePause(){if(!G||!(G.state==='build'||G.state==='wave'))return;G.paused=!G.paused;$('pz').hidden=!G.paused}
@@ -977,6 +1014,7 @@ const set=(id,v)=>{const el=$(id);v=String(v);if(el.textContent!==v)el.textConte
 let wck='',ik='';
 function hud(){
  if(!G)return;
+ tutUpd();
  {const u=canUndo(),el=$('undo');if(el.hidden===u){el.hidden=!u;$('wc').classList.toggle('u',u)}if(u)set('undoT','Undo '+TT[G.undo.t.t].n)}
  set('sL',G.lives);for(const k of ORDER)$('tb-'+k).classList.toggle('ban',G.L.ban===k);set('sE',fmt(G.energy));set('sW',G.wave+'/'+WN);$('sWb').style.width=(G.wave/WN*100)+'%';set('sR',G.route.length);
  for(const k of ORDER){const b=$('tb-'+k);b.classList.toggle('on',G.tool===k);b.classList.toggle('no',G.energy<TT[k].cost||G.L.ban===k)}
