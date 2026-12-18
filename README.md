@@ -2,6 +2,8 @@
 
 A minimalist tower defence game. Defend the energy core across 20 waves by placing geometric towers on a grid. Every tower you place changes the route enemies take, so the strategy is to build a maze that makes them walk further through your fire.
 
+**Play it:** https://brijeshgor-cpu.github.io/bg27-gridlock/
+
 The whole game is one file, `index.html` (plain HTML, CSS and JavaScript, no build step). Open it in a browser to play.
 
 ## How to play
@@ -39,6 +41,6 @@ Keys: 1–6 towers, Space launch, U upgrade, M move, Del sell, Esc cancel, P pau
 
 Progress saves at the start of each wave, and best scores are kept per difficulty, in the browser's local storage.
 
-## Publishing with GitHub Pages
+## Hosting
 
-Settings → Pages → Deploy from a branch → `main`, folder `/ (root)`. The game is then served at `https://<user>.github.io/bg27-gridlock/`. GitHub Pages on a private repository needs a paid GitHub plan; otherwise make the repository public first.
+Served by GitHub Pages from `main`, root folder. A push to `main` updates the live game within a minute or two.
