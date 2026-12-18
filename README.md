@@ -23,7 +23,7 @@ Switch between **Levels** and **Classic** at the top of the start screen. Classi
 
 - Pick a tower from the bottom bar (or press 1–6), then click an empty tile. On a touchscreen, one tap builds it. To check first, press and hold: the tower's range and the new route show under your finger, slide to another tile if you like, and lift to build (slide off the board to cancel).
 - The dashed line is the enemies' route. Before you build, the game shows how the route would change ("Route +3"). You can't seal the route completely.
-- Kills earn energy. Tap a tower to upgrade it (up to level 3), move it, sell it or change its targeting. Anything built since the last wave refunds in full.
+- Kills earn energy. Tap a tower to upgrade it (up to level 3), move it or sell it. Every tower fires at the enemy furthest along the route. Anything built since the last wave refunds in full.
 - Press **Launch wave** (or Space) to start. You can call the next wave early for bonus energy.
 - From level 6, Darts and Phantoms start routing around your strongest coverage partway through a level; from level 20, every unit does later in the level.
 - Every fifth wave and the last wave bring a boss: Bastion (shield), Disruptor from level 8 (switches towers off), Hive from level 15 (releases Swarm units) and Core Breaker from level 25 (all of these).
@@ -60,9 +60,10 @@ Progress saves at the start of each wave. Unlocked levels, stars and best scores
 
 Served by GitHub Pages from `main`, root folder. A push to `main` updates the live game within a minute or two.
 
-## Undo, offline and version
+## Phone layout, offline and version
 
-- After building, an **Undo** button appears for 6 seconds (or press Z) and gives every bit of energy back.
+- On iPhone in portrait the next-wave card is a full-width strip with the route length, and a tapped tower opens a bottom sheet with Upgrade, Move and Refund. Towers you can't afford show their price in red.
+- No messages pop up on the grid during play; only a refused build (not enough energy, would seal the route) shows one.
 - Once opened from GitHub Pages, the game works offline. When you're online it always loads the newest version.
 - The version number is at the bottom of the main menu.
 - The sun/moon button in the top bar switches between light and dark mode; the menu's Theme button also offers Auto.
