@@ -329,6 +329,8 @@ header{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var
 .ht{padding-left:20px;margin:0}.ht li{margin:0 0 10px;font-size:14.5px}
 .tb.cap .tc{color:var(--mute);font-weight:600;font-size:11px;letter-spacing:.02em}.tb.cap svg:not(.tc svg){opacity:.45}
 @media(max-width:520px){.hs{grid-template-columns:118px 1fr;gap:12px}.hs img{max-height:none}}
+.mc svg{aspect-ratio:18/11}.mc .v{fill:#7C5CFF;opacity:.45}.mc .ptA{fill:none;stroke:#14B8A6;stroke-width:2.2}.mc .ptB{fill:none;stroke:#F59E0B;stroke-width:2.2}
+.mc{position:relative}.mc .xp{position:absolute;top:4px;right:4px;margin:0;font:700 9.5px 'Inter',sans-serif;font-style:normal;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:#DC2626;border-radius:5px;padding:1px 5px;margin-left:5px;vertical-align:2px}
 </style>
 </head>
 <body>
@@ -388,7 +390,7 @@ const themePref=()=>{const t=store.get().theme;return t==='light'||t==='dark'?t:
 function applyTheme(){const m=themePref(),dk=m==='dark'||(m==='auto'&&MQD.matches);PAL=dk?PALS.dark:PALS.light;document.documentElement.dataset.theme=dk?'dark':'light';const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=dk?'#13151E':'#FFFFFF';const b=document.getElementById('bT');if(b){b.innerHTML=dk?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6z" fill="currentColor"/></svg>';const l=dk?'Switch to light mode':'Switch to dark mode';b.setAttribute('aria-label',l);b.title=l}const o=document.getElementById('oT');if(o)o.textContent=themeLbl();if(typeof G!=='undefined'&&G&&V.cs)drawBg()}
 const themeLbl=()=>{const m=themePref();return 'Theme: '+m[0].toUpperCase()+m.slice(1)};
 function cycleTheme(){const m=themePref(),n=m==='auto'?'light':m==='light'?'dark':'auto';store.set({theme:n});applyTheme()}
-const KEY='bg27-gridlock',VER='3.1',VDATE='18 Dec 2026';
+const KEY='bg27-gridlock',VER='3.2',VDATE='18 Dec 2026';
 if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window&&!location.search.includes('nosw'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},set(o){try{localStorage.setItem(KEY,JSON.stringify(Object.assign(store.get(),o)))}catch(e){}}};
 
@@ -465,16 +467,17 @@ function mkClassic(d,land){const D=DIFF[d]||DIFF.std,cols=land?18:11,rows=land?1
  return{n:0,cls:d,sec:0,wn:CW.length,W:CW,hp:D.hp,bm:1,spd:1,arm:0,lives:20,e:D.e,ban:null,tw:null,sm:D.sm,adapt:8,smart:13,cols,rows,lay:'classic',rock:{style:'classic'},
   en:[land?mr*cols:mc],ex:land?mr*cols+cols-1:(rows-1)*cols+mc,bosses:['Bastion','Disruptor','Hive','Core Breaker'],newU:[],newT:[]}}
 const isCls=()=>G&&G.L.cls;
-/* Challenge mode: 10 maps, a tower cap you choose */
+/* Challenge mode: 15 maps, a tower cap you choose */
 const MAPS=Object.assign({classic:{h:0.8,n:'Classic',c:'#16C47F',d:'The original board: scattered pylons, one entry, one core.',g:null}},{"labyrinth":{"h":1.25,"n":"Labyrinth","c":"#8B5CF6","d":"Rings of pylons around a central core. Spiral round the rings to reach it.","g":["..................",".################.",".#..............#.",".#.############.#.",".#.#..........#.#.","E#......C.....#.#.",".#.#..........#.#.",".#.############.#.",".#..............#.",".###########.####.",".................."]},"crossfire":{"h":1.0,"n":"Crossfire","c":"#FF7A1A","d":"Four entries, one core in the middle. Enemies come from every side.","g":["........E.........","..................","..##..........##..","..#............#..","......#....#......","E.......C........E","......#....#......","..#............#..","..##..........##..","..................","........E........."]},"serpent":{"h":1.0,"n":"Serpent","c":"#00B894","d":"Switchback walls force a long, winding road. Fill the bends.","g":["......#.....#.....","...#..#..#..#..#..","...#..#..#..#..#..","...#..#..#..#..#..","...#..#..#..#..#..","E..#..#..#..#..#.C","...#..#..#..#..#..","...#..#..#..#..#..","...#..#..#..#..#..","...#..#..#..#..#..","...#.....#.....#.."]},"hourglass":{"h":1.2,"n":"Hourglass","c":"#F5A700","d":"A solid wall with one narrow gap. Everything squeezes through the middle.","g":["........##........","..#.....##.....#..","........##........","....#...##...#....","........##........","E................C","........##........","....#...##...#....","........##........","..#.....##.....#..","........##........"]},"archipelago":{"h":0.9,"n":"Archipelago","c":"#00A8D6","d":"Islands of pylons and two entries. Lots of ways through.","g":["E.................","..................","..##...##...##....","..##...##...##....","..................",".....##...##.....C",".....##...##......","..................","..##...##...##....","..##...##...##....","E................."]},"fortress":{"h":1.0,"n":"Fortress","c":"#6B7A99","d":"The core sits inside walls with four gates. Hold every gate.","g":["..................","..................","......##.###......","......#.....#.....","......#.....#.....","E.........C......E","......#.....#.....","......#.....#.....","......###.##......","..................",".................."]},"rift":{"h":0.75,"n":"Rift","c":"#FF2E93","d":"A diagonal rift splits the field, crossed by two narrow bridges.","g":["................C.","..................","...........###....",".........###......",".......###........","..................","....###...........","..###.............","###...............","..................","E................."]},"orbit":{"h":0.9,"n":"Orbit","c":"#2F7BFF","d":"A ring round the core with its only gate facing away from the entry.","g":["..................","..................","......######......",".....#......#.....","....#........#....","E...#...C.........","....#........#....",".....#......#.....","......######......","..................",".................."]},"split":{"h":0.9,"n":"Split Stream","c":"#84CC16","d":"A long wall splits the field into two lanes that only meet at the core.","g":["E.................","..................","..................","..................","..................","...#############.C","..................","..................","..................","..................","E................."]}});
 const CLS_THUMB=["#............#....",".........#........",".#......#.......#.","..................",".......#...#.#.#..","E................C","...........#......","..................","..................","..#...#...#.#.....",".................."];
-let CHHP=.75;const MAPK=Object.keys(MAPS),CAPS={5:3,8:2,12:1.5,16:1},BARS=10;
+let CHHP=.75;Object.assign(MAPS,{"canyon":{"h":1.15,"n":"Canyon","c":"#E0752D","d":"Two diagonal canyon walls force a long zigzag. Build along the ridges.","g":["E....#............",".....#............","......#......#....","......#......#....",".......#......#...",".......#......#...","........#......#..","........#......#..","..............#...",".............#....","............#....C"]},"void":{"h":1.0,"n":"Void Field","c":"#7C5CFF","d":"Pools of void you can’t build on. Enemies cross them freely.","g":["..................","..vvvv......vvvv..","..vvvv......vvvv..","..vvvv..##..vvvv..","..............vv..","E.......vv.......C","..vv..............","..vvvv..##..vvvv..","..vvvv......vvvv..","..vvvv......vvvv..",".................."]},"warp":{"h":0.75,"n":"Warp","c":"#14B8A6","d":"A wall splits the board. Enemies walk into one portal and out of the other.","g":[".........#........",".......A.#.......C",".........#........","...#.....#.....#..",".........#........",".........#........",".........#........","...#.....#.....#..",".........#........","E........#.B......",".........#........"]},"expanse":{"h":0.85,"n":"Expanse","c":"#0EA5E9","d":"A big open board with two entries. Room for your biggest maze.","g":["E.....................","......#.........#.....","...#.......#..........","..........#.....#.....",".....#................","..........#....#......",".............#.......C","......#...............","...#.......#.....#....","........#.............",".................#....","....#.......#.........","E....................."]},"gauntlet":{"h":2.0,"n":"Gauntlet","c":"#DC2626","d":"Expert. Three entries, a cramped board and short routes.","g":["E..#.....#......","...#..#..#..#...","......#.....#...",".##.......##....","E.......C......E",".##.......##....","......#.....#...","...#..#..#..#...","...#.....#......"],"x":1}});
+const MAPK=Object.keys(MAPS),CAPS={5:3,8:2,12:1.5,16:1},BARS=10;
 const CHW=CW.map((w,i)=>{const g=w.slice();if(i>=3&&i%2===1)g.splice(g.length-(g.some(x=>ET[x[0]].boss)?1:0),0,['wasp',Math.round(5+i*.8),.55]);if(i>=8&&i%3===0)g.splice(g.length-(g.some(x=>ET[x[0]].boss)?1:0),0,['medic',Math.round(2+i*.2),1.4]);if(i>=12&&i%2===0)g.splice(g.length-(g.some(x=>ET[x[0]].boss)?1:0),0,['burrow',Math.round(3+(i-12)*.6),1.2]);return g});
 function mkMap(d,land){const[,id0,cp]=d.split(':'),id=MAPS[id0]?id0:'classic',cap=CAPS[cp]?+cp:8,M=MAPS[id];let L;
  if(id==='classic'){L=mkClassic('std',land)}
- else{const cols=land?18:11,rows=land?11:18,at=(x,y)=>land?y*cols+x:x*cols+y,en=[],cells=[];let ex=0;
-  M.g.forEach((r,y)=>[...r].forEach((ch,x)=>{const c=at(x,y);if(ch==='#')cells.push(c);else if(ch==='E')en.push(c);else if(ch==='C')ex=c}));
-  L={sec:0,cols,rows,lay:'map',rock:{style:'fixed',cells},en,ex,lives:20,ban:null,tw:null,spd:1,arm:0,bm:1}}
+ else{const GW=M.g[0].length,GH=M.g.length,cols=land?GW:GH,rows=land?GH:GW,at=(x,y)=>land?y*cols+x:x*cols+y,en=[],cells=[],vd=[],pt={};let ex=0;
+  M.g.forEach((r,y)=>[...r].forEach((ch,x)=>{const c=at(x,y);if(ch==='#')cells.push(c);else if(ch==='E')en.push(c);else if(ch==='C')ex=c;else if(ch==='v')vd.push(c);else if(ch==='A'||ch==='B')pt[ch]=c}));
+  L={sec:0,cols,rows,lay:'map',rock:{style:'fixed',cells},en,ex,void:vd,port:pt.A!=null&&pt.B!=null?[pt.A,pt.B]:null,lives:20,ban:null,tw:null,spd:1,arm:0,bm:1}}
  return Object.assign(L,{n:0,cls:null,ch:id,cap,bar:BARS,acc:M.c,wn:CHW.length,W:CHW,hp:CHHP*(M.h||1),e:240,sm:CAPS[cap],adapt:8,smart:14,bosses:['Bastion','Disruptor','Hive','Core Breaker'],newU:[],newT:[]})}
 const nTow=()=>G.towers.filter(t=>t.t!=='wall').length,nWal=()=>G.towers.filter(t=>t.t==='wall').length;
 const capFull=k=>!!(G&&G.L.ch&&(k==='wall'?nWal()>=G.L.bar:nTow()>=G.L.cap));
@@ -560,6 +563,7 @@ function newGame(d,s,menu){
  W=L.W;WN=L.wn;ADAPT=L.adapt;ALLSMART=L.smart;
  G={d,L,cols,rows,N,land,grid:new Uint8Array(N),tmap:new Array(N).fill(null),towers:[],enemies:[],shots:[],fx:[],queue:[],t:0,wave:0,paid:0,state:menu?'menu':'build',lives:L.lives,ml:L.lives,energy:L.e,kills:0,killV:0,early:0,earned:0,leaks:0,tool:null,sel:null,hov:-1,pin:-1,pv:null,pvk:'',ver:0,coreHit:0,shake:0,speed:1,paused:false,spi:0};
  NB=[];for(let i=0;i<N;i++){const x=i%cols,y=i/cols|0,a=[];if(x<cols-1)a.push(i+1);if(x>0)a.push(i-1);if(y<rows-1)a.push(i+cols);if(y>0)a.push(i-cols);NB.push(a)}
+ G.vd=new Uint8Array(N);if(L.void)for(const c of L.void)G.vd[c]=1;G.port=L.port||null;if(G.port){const[pa,pb]=G.port;NB[pa].push(pb);NB[pb].push(pa)}
  G.ens=L.en.map(c=>{const x=c%cols,y=c/cols|0;return{c,dir:x===0?[1,0]:x===cols-1?[-1,0]:y===0?[0,1]:[0,-1]}});
  G.en=G.ens[0].c;G.dir=G.ens[0].dir;G.ex=L.ex;
  rocks();
@@ -609,6 +613,7 @@ function fields(){
 }
 function canBuild(c,free){
  if(c===G.ex||G.ens.some(e=>e.c===c))return{why:'core'};
+ if(G.vd&&G.vd[c])return{why:'void'};if(G.port&&G.port.includes(c))return{why:'port'};
  if(G.grid[c]&&c!==free)return{why:G.grid[c]===1?'rock':'occ'};
  if(G.enemies.some(e=>!e.dead&&(e.cur===c||e.tgt===c)))return{why:'unit'};
  const F=bfs(c,free);
@@ -616,7 +621,7 @@ function canBuild(c,free){
  for(const e of G.enemies)if(!e.dead&&F[e.tgt]===Infinity)return{why:'block'};
  return{why:'',F};
 }
-const MSG={core:'Keep the entry and the core clear.',occ:'That tile is taken.',rock:'Pylons can’t be built on.',unit:'A unit is on that tile.',block:'You can’t seal the route. Leave enemies a way through.'};
+const MSG={core:'Keep the entry and the core clear.',occ:'That tile is taken.',rock:'Pylons can’t be built on.',unit:'A unit is on that tile.',block:'You can’t seal the route. Leave enemies a way through.',void:'Nothing can be built on void tiles.',port:'Keep the portals clear.'};
 
 /* ---------- actions ---------- */
 function build(ty,c){
@@ -805,7 +810,9 @@ function fire(t,dt){
   G.fx.push({k:'rl',x0:t.x+dx*.35,y0:t.y+dy*.35,x1:t.x+dx*L,y1:t.y+dy*L,l:.28,ml:.28,col:TT.rail.col});G.shake=Math.max(G.shake,.05)}
  else if(t.t==='nova'){sfx('nova');const dur=.6;G.shots.push({k:'s',x0:t.x,y0:t.y,x1:e.x+e.vx*dur,y1:e.y+e.vy*dur,p:0,dur,dmg:s.dmg,r:s.splash,col:TT.nova.col,t})}
 }
-function arrive(e){e.cur=e.tgt;if(e.cur===G.ex){leak(e);return false}const n=nxt(e.cur,e.smart?G.fs:G.fp,e.pd);if(n<0)return false;e.pd=n-e.cur;e.tgt=n;return true}
+function arrive(e){e.cur=e.tgt;if(e.cur===G.ex){leak(e);return false}const n=nxt(e.cur,e.smart?G.fs:G.fp,e.pd);if(n<0)return false;
+ if(G.port&&n!==e.cur&&G.port.includes(e.cur)&&G.port.includes(n)){const[x,y]=cxy(n);for(const q of[e.cur,n]){const[a,b]=cxy(q);G.fx.push({k:'r',x:a,y:b,r0:.15,r1:.8,l:.35,ml:.35,col:'#2DD4BF'})}e.x=x;e.y=y;e.tgt=n;e.pd=0;return arrive(e)}
+ e.pd=n-e.cur;e.tgt=n;return true}
 function move(e,dt){
  const d=e.d;
  if(d.ph){e.pt+=dt;e.ph=e.pt%3.4>2.3}
@@ -889,6 +896,8 @@ function drawBg(){
  c.fillStyle=PAL.well;rr(c,ox-4,oy-4,BW+8,BH+8,14);c.fill();
  const g=Math.max(1.5,cs*.05),R=cs*.17,s=cs-2*g,ed=Math.max(1.5,cs*.06);
  for(let i=0;i<G.N;i++){if(G.grid[i]===1)continue;const x=ox+(i%G.cols)*cs,y=oy+(i/G.cols|0)*cs;
+  if(G.vd&&G.vd[i]){const vg=c.createRadialGradient(x+cs/2,y+cs/2,cs*.05,x+cs/2,y+cs/2,cs*.75);vg.addColorStop(0,PAL.dark?'#2A1F5C':'#5B46B8');vg.addColorStop(1,PAL.dark?'#07060F':'#241B4A');c.fillStyle=vg;rr(c,x+g,y+g,s,s,R*.8);c.fill();
+   c.strokeStyle=PAL.dark?'rgba(150,120,255,.35)':'rgba(124,92,255,.55)';c.lineWidth=1;c.stroke();let a=(i*2654435761)>>>0;c.fillStyle='rgba(255,255,255,.75)';for(let k=0;k<3;k++){a=(a*1664525+1013904223)>>>0;const sx=x+g+3+(a%1000)/1000*(s-6);a=(a*1664525+1013904223)>>>0;const sy=y+g+3+(a%1000)/1000*(s-6);c.beginPath();c.arc(sx,sy,Math.max(.6,cs*.018),0,6.3);c.fill()}continue}
   c.fillStyle=PAL.tsh;rr(c,x+g,y+g+ed*.5,s,s-ed*.5,R);c.fill();
   c.fillStyle=lg(c,0,y+g,0,y+g+s,PAL.t0,PAL.t1);rr(c,x+g,y+g,s,s-ed*.5,R);c.fill();
   c.strokeStyle=PAL.tHi;c.beginPath();c.moveTo(x+g+R,y+g+.5);c.lineTo(x+g+s-R,y+g+.5);c.stroke();
@@ -917,7 +926,7 @@ function drawAmb(){
 function drawPath(p,col,w,dash,spd){
  if(!p||p.length<2)return;const cs=V.cs;cx.save();cx.strokeStyle=col;cx.lineWidth=w;cx.lineJoin='round';cx.lineCap='round';
  cx.setLineDash(dash);cx.lineDashOffset=RM?0:-A*cs*spd;cx.beginPath();
- const D=(G.ens.find(e=>e.c===p[0])||G.ens[0]).dir,[sx,sy]=cxy(p[0]);cx.moveTo(X(sx-D[0]*.8),Y(sy-D[1]*.8));for(const c of p){const[x,y]=cxy(c);cx.lineTo(X(x),Y(y))}cx.stroke();cx.restore();
+ const D=(G.ens.find(e=>e.c===p[0])||G.ens[0]).dir,[sx,sy]=cxy(p[0]);cx.moveTo(X(sx-D[0]*.8),Y(sy-D[1]*.8));let pc=p[0];for(const c of p){const[x,y]=cxy(c),[qx,qy]=cxy(pc);if(Math.abs(qx-x)+Math.abs(qy-y)>1.5)cx.moveTo(X(x),Y(y));else cx.lineTo(X(x),Y(y));pc=c}cx.stroke();cx.restore();
 }
 function ink(w){cx.save();cx.globalAlpha=1;cx.strokeStyle=PAL.dark?'rgba(0,0,0,.7)':'rgba(16,20,36,.6)';cx.lineWidth=Math.max(1,V.cs*(w||.022));cx.lineJoin='round';cx.stroke();cx.restore()}
 function glow(x,y,r,col,a){const g=cx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col+a);g.addColorStop(1,col+'00');cx.fillStyle=g;cx.fillRect(x-r,y-r,2*r,2*r)}
@@ -1097,6 +1106,11 @@ function drawCore(){
  cx.strokeStyle='rgba(255,255,255,.45)';cx.lineWidth=1;cx.beginPath();for(let i=0;i<6;i++){const t=Math.PI/6+i*1.047;cx.moveTo(x,y);cx.lineTo(x+Math.cos(t)*R,y+Math.sin(t)*R)}cx.stroke();
  add(()=>{glow(x,y,R*1.4,'#FFFFFF','70');cx.fillStyle=col;for(let i=0;i<3;i++){const t=A*1.6+i*2.094;cx.beginPath();cx.arc(x+Math.cos(t)*s*.52,y+Math.sin(t)*s*.52,Math.max(1.5,s*.03),0,6.3);cx.fill()}});
 }
+function drawPortals(){if(!G.port)return;const s=V.cs;G.port.forEach((c,i)=>{const[a,b]=cxy(c),x=X(a),y=Y(b),col=i?'#F59E0B':'#2DD4BF';
+ add(()=>glow(x,y,s*.75,col,'55'));cx.save();cx.translate(x,y);cx.fillStyle=col+'2E';rr(cx,-s*.46,-s*.46,s*.92,s*.92,s*.16);cx.fill();cx.strokeStyle=col+'99';cx.lineWidth=Math.max(1,s*.03);cx.stroke();const pg=cx.createRadialGradient(0,0,s*.04,0,0,s*.4);pg.addColorStop(0,'#fff');pg.addColorStop(.35,col);pg.addColorStop(1,PAL.dark?'#06131A':'#0F2A2E');cx.fillStyle=pg;cx.beginPath();cx.arc(0,0,s*.4,0,6.3);cx.fill();
+ for(let k=0;k<3;k++){cx.save();cx.rotate((RM?0:A*(1.6+k*.5))*(i?-1:1)+k*2.1);cx.strokeStyle=k?col:'#fff';cx.globalAlpha=.95-k*.2;cx.lineWidth=Math.max(1.6,s*.055);cx.lineCap='round';cx.beginPath();cx.arc(0,0,s*(.4-k*.09),0,3.6);cx.stroke();cx.restore()}
+ cx.fillStyle='#fff';cx.beginPath();cx.arc(0,0,s*.06,0,6.3);cx.fill();cx.restore();
+ upright(x,y-s*.5,()=>{cx.font=`700 ${Math.max(9,s*.26)}px 'Space Grotesk',sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle=col;cx.fillText(i?'B':'A',0,0)})})}
 function drawEntry(){for(const E of G.ens)drawEntry1(E)}
 function drawEntry1(E){
  const s=V.cs,[ex,ey]=cxy(E.c),a=Math.atan2(E.dir[1],E.dir[0]);
@@ -1133,7 +1147,7 @@ function draw(){
  updPreview();
  const pv=G.pv;
  if(pv&&pv.paths)for(const q of pv.paths)drawPath(q,PAL.pvPath,Math.max(1.5,s*.045),[s*.06,s*.1],.6);
- drawEntry();drawCore();
+ drawEntry();drawPortals();drawCore();
  if(G.sel&&G.tool!=='move'){const t=G.sel;if(t.t!=='wall')ring(t.x,t.y,st(t).rng,TT[t.t].col,'12','90');add(()=>{cx.strokeStyle=TT[t.t].col;cx.lineWidth=1.5;rr(cx,X(t.x)-s/2+1,Y(t.y)-s/2+1,s-2,s-2,s*.2);cx.stroke()})}
  for(const t of G.towers)if(t.t==='stasis'&&t.off<=0&&t.act&&!RM){const p=(A*.8)%1;cx.globalAlpha=1-p;ring(t.x,t.y,st(t).rng*(.3+.7*p),TT.stasis.col,'08','50');cx.globalAlpha=1}
  add(()=>{for(const r of G.towers)if(r.t==='relay'&&r.off<=0&&r.lk)for(const t of r.lk){const p=RM?.5:(A*1.2)%1;cx.strokeStyle=TT.relay.col;cx.globalAlpha=.55;cx.lineWidth=Math.max(1.2,s*.035);cx.setLineDash([s*.06,s*.08]);cx.lineDashOffset=-p*s*.14;cx.beginPath();cx.moveTo(X(r.x),Y(r.y)-s*.05);cx.lineTo(X(t.x),Y(t.y)-s*.05);cx.stroke();cx.setLineDash([]);cx.globalAlpha=1}});
@@ -1330,7 +1344,7 @@ function showHelp(tab){
   +step(HSHOT.route,'2. Stretch the route','Enemies take the shortest path to the core (the dashed line). Towers and Barriers block tiles, so a maze makes them walk further through your fire.')
   +step(HSHOT.tower,'3. Upgrade, move or sell','Tap a tower for its stats. Upgrade it up to level 3, move it, or sell it.')
   +step(HSHOT.wave,'4. Hold the waves','Waves start by themselves 8 seconds after the last one, or tap Launch to go early for bonus energy. A boss arrives every fifth wave.')
-  +`<h3>Modes</h3><p class="sml"><b>Levels:</b> 100 levels, each with its own map and twist. <b>Challenge:</b> 10 maps, all towers, a tower limit you choose (fewer towers, bigger score). <b>Classic:</b> the original map, for the highest score.</p>
+  +`<h3>Modes</h3><p class="sml"><b>Levels:</b> 100 levels, each with its own map and twist. <b>Challenge:</b> 15 maps, all towers, a tower limit you choose (fewer towers, bigger score). <b>Classic:</b> the original map, for the highest score.</p>
   <h3>Glossary</h3><dl class="hg">${HTERMS.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`}
  else if(tab==='towers'){
   body=ORDER.map(k=>{const b=TT[k],i=TINFO[k],l1=st({t:k,lvl:1}),l3=st({t:k,lvl:3}),dps=dpsEst({t:k,lvl:1});
@@ -1372,14 +1386,14 @@ function showClassic(){
  ov.hidden=false;
 }
 let chMap=store.get().chMap||'serpent',chCap=+store.get().chCap||8;if(!MAPS[chMap])chMap='serpent';if(!CAPS[chCap])chCap=8;let chAdopt=1;
-function thumb(id){const M=MAPS[id];let g=M.g;if(!g)g=CLS_THUMB;let h='';const cs=10;g.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='#')h+=`<rect x="${x*cs+1}" y="${y*cs+1}" width="${cs-2}" height="${cs-2}" rx="2" class="p"/>`;else if(ch==='E')h+=`<path d="M${x*cs+2} ${y*cs+2}l6 3-6 3z" class="e"/>`;else if(ch==='C')h+=`<circle cx="${x*cs+5}" cy="${y*cs+5}" r="4" fill="${M.c}"/><circle cx="${x*cs+5}" cy="${y*cs+5}" r="7" fill="none" stroke="${M.c}" stroke-opacity=".4"/>`}));
- return `<svg viewBox="0 0 180 110" aria-hidden="true"><rect width="180" height="110" rx="8" class="bgr"/>${h}</svg>`}
+function thumb(id){const M=MAPS[id];let g=M.g;if(!g)g=CLS_THUMB;let h='';const cs=10;g.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='#')h+=`<rect x="${x*cs+1}" y="${y*cs+1}" width="${cs-2}" height="${cs-2}" rx="2" class="p"/>`;else if(ch==='E')h+=`<path d="M${x*cs+2} ${y*cs+2}l6 3-6 3z" class="e"/>`;else if(ch==='v')h+=`<rect x="${x*cs+.5}" y="${y*cs+.5}" width="${cs-1}" height="${cs-1}" rx="2" class="v"/>`;else if(ch==='A'||ch==='B')h+=`<circle cx="${x*cs+5}" cy="${y*cs+5}" r="3.6" class="pt${ch}"/>`;else if(ch==='C')h+=`<circle cx="${x*cs+5}" cy="${y*cs+5}" r="4" fill="${M.c}"/><circle cx="${x*cs+5}" cy="${y*cs+5}" r="7" fill="none" stroke="${M.c}" stroke-opacity=".4"/>`}));
+ const TW=g[0].length*cs,TH=g.length*cs;return `<svg viewBox="0 0 ${TW} ${TH}" aria-hidden="true"><rect width="${TW}" height="${TH}" rx="8" class="bgr"/>${h}</svg>`}
 function showChallenge(){
  {const m=store.get().msave;if(chAdopt&&m&&m.v===2&&/^m:/.test(m.d)){const[,mi,ci]=m.d.split(':');if(MAPS[mi]&&CAPS[ci]){chMap=mi;chCap=+ci;store.set({chMap,chCap})}}chAdopt=0}
  store.set({mode:'ch'});const st=store.get(),sv=st.msave,C=Object.assign({score:{},best:{}},st.ch),key=chMap+':'+chCap,cont=sv&&sv.v===2&&sv.d==='m:'+key,M=MAPS[chMap];
  ovc.classList.add('wide');
  ovc.innerHTML=`<button class="bk" id="oH">‹ Main menu</button>${modeSeg('ch')}<p class="k">Challenge</p><h1>Pick a map</h1><p>All towers unlocked, ${CHW.length} waves with flyers, Medics and Burrowers. Fewer towers, bigger score.</p>
- <div class="mapg">${MAPK.map(k=>`<button data-map="${k}" class="mc${k===chMap?' on':''}" style="--c:${MAPS[k].c}">${thumb(k)}<b>${MAPS[k].n}</b><small>${C.score[k+':'+chCap]?C.score[k+':'+chCap].toLocaleString('en-GB'):'No score'}</small></button>`).join('')}</div>
+ <div class="mapg">${MAPK.map(k=>`<button data-map="${k}" class="mc${k===chMap?' on':''}" style="--c:${MAPS[k].c}">${thumb(k)}<b>${MAPS[k].n}${MAPS[k].x?'<i class="xp">Expert</i>':''}</b><small>${C.score[k+':'+chCap]?C.score[k+':'+chCap].toLocaleString('en-GB'):'No score'}</small></button>`).join('')}</div>
  <p class="mapd"><b style="color:${M.c}">${M.n}.</b> ${M.d}</p>
  <p class="k" style="margin-top:14px">Tower limit</p>
  <div class="seg" id="capseg" role="group" aria-label="Tower limit">${Object.entries(CAPS).map(([k,v])=>`<button data-cap="${k}" class="${+k===chCap?'on':''}">${k}<small>× ${v}</small></button>`).join('')}</div>

@@ -26,7 +26,7 @@ The whole game is one file, `index.html` (plain HTML, CSS and JavaScript, no bui
 
 ## Challenge mode
 
-Pick one of 10 maps and a tower limit, then hold 20 waves with every tower unlocked. Wasps (flyers) join from wave 4, Medics from wave 10 and Burrowers from wave 13, with a boss every fifth wave.
+Pick one of 15 maps and a tower limit, then hold 20 waves with every tower unlocked. Wasps (flyers) join from wave 4, Medics from wave 10 and Burrowers from wave 13, with a boss every fifth wave.
 
 | Tower limit | Score |
 |---|---|
@@ -38,7 +38,7 @@ Pick one of 10 maps and a tower limit, then hold 20 waves with every tower unloc
 - Barriers don't count towards the limit; you get 10 of them.
 - Selling a tower frees its slot. Upgrades don't use slots.
 - The wave card shows towers and Barriers used; at the limit it turns red, and the tower bar shows "Limit" in place of prices.
-- Maps: Classic, Labyrinth (spiral rings), Crossfire (four entries), Serpent (switchbacks), Hourglass (one pinch point), Archipelago (pylon islands, two entries), Fortress (walled core, two entries), Rift (diagonal ridge), Orbit (core inside a ring) and Split Stream (one long wall, two entries). Enemy health is tuned per map so they're about equally hard.
+- Maps: Classic, Labyrinth (spiral rings), Crossfire (four entries), Serpent (switchbacks), Hourglass (one pinch point), Archipelago (pylon islands, two entries), Fortress (walled core, two entries), Rift (diagonal ridge), Orbit (core inside a ring), Split Stream (one long wall, two entries), Canyon (two diagonal walls, a long zigzag), Void Field (void pools you can't build on, though enemies cross them), Warp (a wall splits the board; enemies walk into portal A and out of portal B), Expanse (a bigger 22×13 board with two entries) and Gauntlet (**Expert**: a cramped 16×9 board, three entries, a central core and much tougher enemies). Enemy health is tuned per map so the first fourteen are about equally hard; Gauntlet is meant to be the hardest.
 - Your best score is kept for each map and limit, and a game in progress saves like the other modes.
 
 ## Classic mode
