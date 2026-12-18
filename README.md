@@ -59,3 +59,10 @@ Progress saves at the start of each wave. Unlocked levels, stars and best scores
 ## Hosting
 
 Served by GitHub Pages from `main`, root folder. A push to `main` updates the live game within a minute or two.
+
+## Undo, offline and version
+
+- After building, an **Undo** button appears for 6 seconds (or press Z) and gives every bit of energy back.
+- Once opened from GitHub Pages, the game works offline. When you're online it always loads the newest version.
+- The version number is at the bottom of the main menu.
+- The sun/moon button in the top bar switches between light and dark mode; the menu's Theme button also offers Auto.
