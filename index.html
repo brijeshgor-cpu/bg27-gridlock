@@ -267,6 +267,10 @@ header{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var
 <div class="ov" id="ov"><div class="card" id="ovc"></div></div>
 
 <script>
+(function(){var shown=0;function rep(m){if(shown++>2)return;var d=document.createElement('div');d.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99;padding:12px 14px;border-radius:12px;background:#3a1d1f;color:#FFD9D4;font:13px/1.4 -apple-system,sans-serif;white-space:pre-wrap';d.textContent='GridLock hit an error. Please send a screenshot of this box.\n'+m+'\n'+navigator.userAgent;var b=document.createElement('button');b.textContent='Reset saved data and reload';b.style.cssText='display:block;margin-top:8px;padding:8px 12px;border-radius:8px;border:0;background:#FF6B5E;color:#2A0705;font-weight:600';b.onclick=function(){try{localStorage.removeItem('bg27-gridlock')}catch(e){}location.reload()};d.appendChild(b);(document.body||document.documentElement).appendChild(d)}
+window.addEventListener('error',function(e){rep((e.message||'Error')+' (line '+(e.lineno||'?')+':'+(e.colno||'?')+')')});window.addEventListener('unhandledrejection',function(e){rep('Promise: '+(e.reason&&e.reason.message||e.reason))})})();
+</script>
+<script>
 {
 const $=i=>document.getElementById(i);
 const cv=$('cv'),cx=cv.getContext('2d'),stage=$('stage');
