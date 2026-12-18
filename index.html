@@ -289,7 +289,16 @@ header{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var
  #insp .row{margin:2px 14px 8px 0}
  .acts button{min-height:48px;font-size:14px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#wb{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:4;pointer-events:none;opacity:0;text-align:center;padding:16px 30px 14px;border-radius:20px;background:var(--panel);box-shadow:0 18px 50px -12px rgba(20,25,60,.35);min-width:200px}
+:root[data-theme=dark] #wb{box-shadow:0 0 0 1px var(--line),0 18px 50px -12px rgba(0,0,0,.6)}
+#wb.on{animation:wbIn 1.9s cubic-bezier(.2,.8,.2,1) forwards}
+#wb i{display:block;font:700 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--hot)}
+#wb b{display:block;white-space:nowrap;font:700 44px/1.05 'Space Grotesk',sans-serif;color:var(--ink,inherit);margin:4px 0 2px}
+#wb span{display:block;white-space:nowrap;font-size:14px;color:var(--mute)}
+#wb.boss i{color:var(--foe)}#wb.boss{box-shadow:0 0 0 2px var(--foe),0 18px 50px -12px rgba(229,23,63,.45)}
+@keyframes wbIn{0%{opacity:0;transform:translate(-50%,-50%) scale(.7)}14%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}22%{transform:translate(-50%,-50%) scale(1)}78%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-62%) scale(.96)}}
+#go{background-image:linear-gradient(90deg,rgba(255,255,255,.22) var(--p,0%),transparent var(--p,0%))}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}#wb.on{opacity:1}}
 </style>
 </head>
 <body>
@@ -319,6 +328,7 @@ header{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var
   <button id="pz" hidden>Paused<small>Tap to resume</small></button>
   <aside id="insp" hidden></aside>
   <div id="toast" role="status"></div>
+  <div id="wb" aria-hidden="true"></div>
  </main>
  <nav id="dock">
   <div class="tw" id="tw"></div>
@@ -348,7 +358,7 @@ const themePref=()=>{const t=store.get().theme;return t==='light'||t==='dark'?t:
 function applyTheme(){const m=themePref(),dk=m==='dark'||(m==='auto'&&MQD.matches);PAL=dk?PALS.dark:PALS.light;document.documentElement.dataset.theme=dk?'dark':'light';const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=dk?'#13151E':'#FFFFFF';const b=document.getElementById('bT');if(b){b.innerHTML=dk?'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6z" fill="currentColor"/></svg>';const l=dk?'Switch to light mode':'Switch to dark mode';b.setAttribute('aria-label',l);b.title=l}const o=document.getElementById('oT');if(o)o.textContent=themeLbl();if(typeof G!=='undefined'&&G&&V.cs)drawBg()}
 const themeLbl=()=>{const m=themePref();return 'Theme: '+m[0].toUpperCase()+m.slice(1)};
 function cycleTheme(){const m=themePref(),n=m==='auto'?'light':m==='light'?'dark':'auto';store.set({theme:n});applyTheme()}
-const KEY='bg27-gridlock',VER='2.1',VDATE='18 Dec 2026';
+const KEY='bg27-gridlock',VER='2.2',VDATE='18 Dec 2026';
 if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window&&!location.search.includes('nosw'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 const store={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},set(o){try{localStorage.setItem(KEY,JSON.stringify(Object.assign(store.get(),o)))}catch(e){}}};
 
@@ -616,14 +626,16 @@ function launch(){
  if(G.wave===ADAPT)0;
  else if(G.wave===ALLSMART)0;
  else if(isBoss(G.wave))0;
- sfx(isBoss(G.wave)?'boss':'wave');
+ sfx(isBoss(G.wave)?'boss':'wave');G.auto=0;waveBanner();
  hud(true);
 }
+let wbT=0;
+function waveBanner(){const el=$('wb'),w=G.wave,bo=isBoss(w)&&bossOf(w);el.className='';void el.offsetWidth;el.innerHTML=`<i>${bo?'Boss wave':'Wave starting'}</i><b>Wave ${w}</b><span>${bo?bo.n:wsum(w)}</span>`;el.classList.toggle('boss',!!bo);el.classList.add('on');clearTimeout(wbT);wbT=setTimeout(()=>el.classList.remove('on'),1900)}
 function pay(n){if(G.paid>=n)return;G.paid=n;const b=bonus(n);G.energy+=b;G.earned+=b}
 function clearWave(){
  pay(G.wave);
  if(G.wave>=WN){end(true);return}
- sfx('clear');G.state='build';snap();0;renderInsp();hud(true);
+ sfx('clear');G.state='build';G.auto=TUT?0:AUTO;snap();0;renderInsp();hud(true);
 }
 function snap(){G.snap={v:2,d:G.d,cols:G.cols,rows:G.rows,wave:G.wave,lives:G.lives,energy:Math.floor(G.energy),kills:G.kills,killV:G.killV,early:G.early,earned:Math.floor(G.earned),leaks:G.leaks,towers:G.towers.map(t=>[t.t,t.c,t.lvl,t.inv,t.mode])};store.set(G.L.cls?{csave:G.snap}:{save:G.snap})}
 function score(win,held){
@@ -737,8 +749,10 @@ function move(e,dt){
  e.vx=(e.x-ox)/dt;e.vy=(e.y-oy)/dt;if(Math.abs(e.vx)+Math.abs(e.vy)>1e-3)e.ang=Math.atan2(e.vy,e.vx);
  const[tx,ty]=cxy(e.tgt);e.rem=G.fp[e.tgt]+hyp(tx-e.x,ty-e.y);
 }
+const AUTO=5;
 function step(dt){
  G.t+=dt;
+ if(G.state==='build'&&G.auto>0&&!down&&G.tool!=='move'){G.auto-=dt;if(G.auto<=0){G.auto=0;launch();return}}
  while(G.queue.length&&G.queue[0].at<=G.t){const q=G.queue.shift();spawn(q.ty,q.w)}
  const E=G.enemies;
  for(const e of E){e.slow=0;e.rev=false}
@@ -1056,10 +1070,11 @@ function hud(){
  set('sL',G.lives);for(const k of ORDER)$('tb-'+k).classList.toggle('ban',G.L.ban===k);set('sE',fmt(G.energy));set('sW',G.wave+'/'+WN);$('sWb').style.width=(G.wave/WN*100)+'%';set('sR',G.route.length);
  for(const k of ORDER){const b=$('tb-'+k);b.classList.toggle('on',G.tool===k);b.classList.toggle('no',G.energy<TT[k].cost||G.L.ban===k)}
  const nw=G.wave+1,go=$('go');let a='',b='',dis=false,boss=false;
- if(G.state==='build'){a='Launch wave '+nw;boss=isBoss(nw);b=boss?'Boss: '+bossOf(nw).n:wsum(nw)}
+ if(G.state==='build'&&G.auto>0){a='Wave '+nw+' in '+Math.ceil(G.auto)+'s';b='Tap to start now';boss=isBoss(nw)}
+ else if(G.state==='build'){a='Launch wave '+nw;boss=isBoss(nw);b=boss?'Boss: '+bossOf(nw).n:wsum(nw)}
  else if(G.state==='wave'){const left=G.enemies.length+G.queue.length;if(G.queue.length||nw>WN){a='Wave '+G.wave+' live';b=left+' hostile'+(left===1?'':'s')+' left';dis=true}else{a='Call wave '+nw;b='Early: +'+(bonus(G.wave)+10)+' energy now';boss=isBoss(nw)}}
  else{a=G.state==='menu'?'Launch wave 1':'Game over';b='';dis=true}
- set('goT',a);set('goS',b);go.disabled=dis;go.classList.toggle('boss',boss&&!dis);
+ set('goT',a);set('goS',b);go.disabled=dis;go.style.setProperty('--p',G.state==='build'&&G.auto>0?((1-G.auto/AUTO)*100).toFixed(1)+'%':'0%');go.classList.toggle('boss',boss&&!dis);
  // wave card
  let wc='';
  if(G.state==='build'||G.state==='menu'){const bo=bossOf(nw);wc=nw>WN?'':`<span class="lv">${G.L.cls?'Classic':'L'+G.d}</span><b>Next: wave ${nw}</b><span>${wsum(nw)}</span>`+(bo?`<span class="chip">Boss: ${bo.n} · ${bo.d}</span>`:'')+(nw===ADAPT?'<span class="chip">New: Darts and Phantoms route around your coverage</span>':nw===ALLSMART?'<span class="chip">New: every unit routes around your coverage</span>':'');if(wc)wc+=`<span class="rt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9v12h7" fill="none" stroke="#7C3AED" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3.4"/></svg>${G.route.length}<i>route</i></span>`}
