@@ -6,6 +6,15 @@ A minimalist tower defence game. Defend the energy core across 100 levels by pla
 
 The whole game is one file, `index.html` (plain HTML, CSS and JavaScript, no build step). Open it in a browser to play.
 
+## Help and guide
+
+**Help and guide** on the main menu (and **Help** in the pause menu) opens an in-game guide with four tabs:
+
+- **Basics:** how to build, stretch the route, upgrade and hold waves, with screenshots, plus the game modes and a glossary.
+- **Towers:** every tower drawn as in the game, with cost, unlock level, range, damage, whether it hits flyers and what it's best for.
+- **Enemies:** every enemy and boss, with health, speed, armour, the level it first appears and how to counter it.
+- **Tips:** ten tips, including how to play a tower limit in Challenge.
+
 ## Levels
 
 - 100 levels in ten sectors of ten (Outskirts, Relay, Foundry, Lattice, Static, Undertow, Spire, Nullfield, Crucible, Core). Each sector has its own colour.
@@ -28,7 +37,7 @@ Pick one of 10 maps and a tower limit, then hold 20 waves with every tower unloc
 
 - Barriers don't count towards the limit; you get 10 of them.
 - Selling a tower frees its slot. Upgrades don't use slots.
-- The wave card shows towers and Barriers used; at the limit it turns red.
+- The wave card shows towers and Barriers used; at the limit it turns red, and the tower bar shows "Limit" in place of prices.
 - Maps: Classic, Labyrinth (spiral rings), Crossfire (four entries), Serpent (switchbacks), Hourglass (one pinch point), Archipelago (pylon islands, two entries), Fortress (walled core, two entries), Rift (diagonal ridge), Orbit (core inside a ring) and Split Stream (one long wall, two entries). Enemy health is tuned per map so they're about equally hard.
 - Your best score is kept for each map and limit, and a game in progress saves like the other modes.
 
