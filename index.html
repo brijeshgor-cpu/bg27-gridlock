@@ -401,7 +401,7 @@ function mkLevel(n,land){
  L.newU=n>1?nu.map(k=>ET[k].n):[];
  return L;
 }
-const prog=()=>Object.assign({u:1,s:{},b:{}},store.get().prog);
+const prog=()=>{const P=Object.assign({u:1,s:{},b:{}},store.get().prog);P.u=Math.max(1,Math.min(LMAX,Math.floor(+P.u)||1));if(!P.s||typeof P.s!=='object')P.s={};if(!P.b||typeof P.b!=='object')P.b={};return P};
 const bonus=n=>20+4*n;
 
 let G=null,V={cs:30,ox:0,oy:0,w:0,h:0,vw:0,vh:0,dpr:1,rot:false,sx:0,sy:0,lo:false,fa:1/60,fn:0},NB=[],A=0,menuLv=0;
@@ -1065,7 +1065,7 @@ ovc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
  if(b.id==='mL'){showLevel(prog().u);return}
  if(b.id==='mC'){showClassic();return}
  if(b.id==='oN'){const c=store.get().mode==='cls';store.set(c?{csave:null}:{save:null});ov.hidden=true;newGame(c?menuDiff:menuLv)}
- else if(b.id==='oC'){const st=store.get(),sv=st.mode==='cls'?st.csave:st.save;ov.hidden=true;newGame(sv.d,sv)}
+ else if(b.id==='oC'){const st=store.get(),sv=st.mode==='cls'?st.csave:st.save;ov.hidden=true;try{newGame(sv.d,sv)}catch(err){store.set(st.mode==='cls'?{csave:null}:{save:null});G=null;showStart()}}
  else if(b.id==='oR'){ov.hidden=true;G.paused=false;$('pz').hidden=true}
  else if(b.id==='oX'){const d=G.d;store.set(G.L.cls?{csave:null}:{save:null});ov.hidden=true;newGame(d)}
  else if(b.id==='oNx'){const d=G.d+1;ov.hidden=true;newGame(d)}
@@ -1124,7 +1124,10 @@ setMute(SND.m);
 H&&H.snapshot&&H.snapshot(()=>({g:G&&(G.state==='build'||G.state==='wave')?G.snap:null}));
 function start(data){
  layout();
- if(data&&data.g&&data.g.v===2){newGame(data.g.d,data.g);ov.hidden=true}else showStart();
+ const okSave=g=>g&&g.v===2&&(typeof g.d==='string'?!!DIFF[g.d]:g.d>=1&&g.d<=LMAX)&&Array.isArray(g.towers);
+ try{const st=store.get();if(st.save&&!okSave(st.save))store.set({save:null});if(st.csave&&!okSave(st.csave))store.set({csave:null});
+  if(okSave(data&&data.g)){newGame(data.g.d,data.g);ov.hidden=true}else showStart()}
+ catch(e){try{store.set({save:null,csave:null,mode:'lv'});G=null;showStart()}catch(e2){try{localStorage.removeItem(KEY)}catch(e3){}G=null;showStart()}}
  requestAnimationFrame(loop);
  if(location.search.includes('debug'))window.GL={V,X,Y,scr,get G(){return G},newGame,launch,build,setSpeed,step,upgrade,mkLevel};
 }
