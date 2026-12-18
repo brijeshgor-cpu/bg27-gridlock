@@ -1,5 +1,5 @@
 /* BG27 GridLock offline support: the game page is fetched fresh when online (so updates show at once) and served from the cache when offline. */
-const C='gridlock-v1',CORE=['./','./manifest.json','./icon-180.png','./icon-192.png','./icon-512.png'];
+const C='gridlock-v2',CORE=['./','./manifest.json','./icon-180.png?v=2','./icon-192.png?v=2','./icon-512.png?v=2','./icon-192-maskable.png?v=2','./icon-512-maskable.png?v=2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
